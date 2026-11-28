@@ -8,9 +8,11 @@ import javax.swing.JButton;
 import java.awt.Component;
 import java.awt.Font;
 
+/** Displays the shared quit and lobby navigation buttons. */
 public class GameNavigationPanel extends JPanel {
 
-    public GameNavigationPanel() {
+    /** Creates and positions the navigation buttons. */
+    public GameNavigationPanel(CasinoFrame frame) {
         setPreferredSize(new Dimension(100, 600));
         setBackground(CasinoColors.DEEP_BURGUNDY);
 
@@ -21,6 +23,14 @@ public class GameNavigationPanel extends JPanel {
 
         JButton quitButton = new JButton("QUIT");
         JButton lobbyButton = new JButton("LOBBY");
+
+        quitButton.addActionListener(e -> {
+            frame.dispose();
+        });
+
+        lobbyButton.addActionListener(e -> {
+            frame.showScreen("LOBBY");
+        });
 
         styleButton(quitButton);
         styleButton(lobbyButton);
@@ -37,6 +47,7 @@ public class GameNavigationPanel extends JPanel {
         this.add(Box.createVerticalGlue());
     }
 
+    /** Applies the shared colors, font, border, and size to a button. */
     private void styleButton(JButton button) {
         button.setBackground(CasinoColors.RASPBERRY);
         button.setForeground(CasinoColors.GOLDEN_YELLOW);
