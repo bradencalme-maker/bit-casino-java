@@ -1,5 +1,34 @@
 package games.slots;
 
-public class SlotsPanel {
-    
+import java.awt.BorderLayout;
+import javax.swing.JPanel;
+import menu.CasinoFrame;
+import menu.GameHeaderPanel;
+import menu.GameNavigationPanel;
+import player.GameSession;
+
+public class SlotsPanel extends JPanel {
+
+    private GameSession gameSession;
+    private GameHeaderPanel header;
+    private GameNavigationPanel navigation;
+    private JPanel gameContent;
+
+    private SlotsGame slotsGame;
+
+    public SlotsPanel(CasinoFrame frame, GameSession gameSession) {
+        this.gameSession = gameSession;
+
+        setLayout(new BorderLayout());
+
+        slotsGame = new SlotsGame(gameSession);
+
+        header = new GameHeaderPanel("BIT-SLOTS", gameSession);
+        navigation = new GameNavigationPanel(frame);
+        gameContent = new JPanel();
+
+        this.add(header, BorderLayout.NORTH);
+        this.add(navigation, BorderLayout.WEST);
+        this.add(gameContent, BorderLayout.CENTER);
+    }
 }

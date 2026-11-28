@@ -2,6 +2,7 @@ package menu;
 import java.awt.CardLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import java.awt.Dimension;
 
 
 public class CasinoFrame extends JFrame {
@@ -21,6 +22,8 @@ public class CasinoFrame extends JFrame {
 
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
+        mainPanel.setPreferredSize(new Dimension(1000, 700));
+
         splashPanel = new SplashPanel(this);
 
         this.add(mainPanel);
@@ -29,6 +32,8 @@ public class CasinoFrame extends JFrame {
         mainPanel.add(splashPanel, "SPLASH");
         mainPanel.add(playerSelectPanel, "PLAYER_SELECT");
 
+        this.pack();
+        this.setLocationRelativeTo(null);
         this.setVisible(true);
     }
 
