@@ -9,13 +9,22 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import java.util.ArrayList;
+import player.GameSession;
+import player.Player;
+
+
 
 public class PlayerSelectPanel extends JPanel {
+    private ArrayList<String> playersName = new ArrayList<>();
+
     public PlayerSelectPanel(CasinoFrame frame) {
         super(new GridLayout(6, 1, 0, 12));
         setBorder(BorderFactory.createEmptyBorder(30, 60, 30, 60));
 
         JLabel gameMessage = new JLabel("Enter Player Names!", JLabel.CENTER);
+        JButton startGame = new JButton("Confirm Players");
+        startGame.setVisible(false);
         JTextField playerOne = new JTextField(){
             @Override
             protected void paintComponent(Graphics g){
@@ -93,9 +102,13 @@ public class PlayerSelectPanel extends JPanel {
                 playerThree.setVisible(false);
                 playerFour.setText("");
                 playerFour.setVisible(false);
+                startGame.setVisible(false);
+                playersName.clear();
             }else{
                 String playerOneName = playerOne.getText().trim();
                 playerTwo.setVisible(true);
+                startGame.setVisible(true);
+                playersName.add(playerOneName);
             }
         });
 
@@ -105,9 +118,16 @@ public class PlayerSelectPanel extends JPanel {
                 playerThree.setVisible(false);
                 playerFour.setText("");
                 playerFour.setVisible(false);
+                playersName.clear();
+                int size = playersName.size();
+                while(playersName.size() > 1){
+                    playersName.remove(size);
+                    size--;
+                }
             }else{
                 playerThree.setVisible(true);
                 String playerTwoName = playerTwo.getText().trim();
+                playersName.add(playerTwoName);
             }
         });
 
@@ -115,22 +135,40 @@ public class PlayerSelectPanel extends JPanel {
             if (playerThree.getText().isEmpty()){
                 playerFour.setText("");
                 playerFour.setVisible(false);
+                int size = playersName.size();
+                while(playersName.size() > 2){
+                    playersName.remove(size);
+                    size--;
+                }
             }else{
                 playerFour.setVisible(true);
                 String playerThreeName = playerThree.getText().trim();
+                playersName.add(playerThreeName);
             }
         });
 
         playerFour.addActionListener(event -> {
             if (playerFour.getText().isEmpty()){
+                int size = playersName.size();
+                while(playersName.size() > 3){
+                    playersName.remove(size);
+                    size--;
+                }
             }else{
                 String playerFourName = playerFour.getText().trim();
+                playersName.add(playerFourName);
             }
         });
 
-        JButton startGame = new JButton("Confirm Players");
 
-        startGame.addActionListener(event -> frame.showScreen("LOBBY"));
+        startGame.addActionListener(event -> {
+            ArrayList<Player> players = new ArrayList<>();
+            for (int i = 0; i < playersName.size();i++){
+                players.add(new Player(playersName.get(i)));
+            }
+            GameSession gameSession = new GameSession(players);
+            frame.showScreen("LOBBY");
+        });
 
         add(gameMessage);
         add(playerOne);

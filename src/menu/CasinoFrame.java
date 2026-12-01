@@ -11,6 +11,7 @@ public class CasinoFrame extends JFrame {
     private JPanel mainPanel;
     private JPanel splashPanel;
     private JPanel playerSelectPanel;
+    private JPanel lobbyPanel;
 
     public CasinoFrame() {
         this.setTitle("Bit Casino");
@@ -29,8 +30,11 @@ public class CasinoFrame extends JFrame {
         this.add(mainPanel);
         playerSelectPanel = new PlayerSelectPanel(this);
 
+        lobbyPanel = new LobbyPanel(this);
+
         mainPanel.add(splashPanel, "SPLASH");
         mainPanel.add(playerSelectPanel, "PLAYER_SELECT");
+        mainPanel.add(lobbyPanel, "LOBBY");
 
         this.pack();
         this.setLocationRelativeTo(null);
