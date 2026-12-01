@@ -25,12 +25,19 @@ import menu.GameHeaderPanel;
 import menu.GameNavigationPanel;
 import player.GameSession;
 import java.awt.Font;
+import javax.swing.Timer;
+import javax.swing.JOptionPane;
+import java.awt.Dialog;
+import javax.swing.JDialog;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 
 public class RoulettePanel extends JPanel{
 
     private GameHeaderPanel header;
     private GameNavigationPanel navigation;
+    private RouletteGame rouletteGame = new RouletteGame();
 
     private final Image background = new ImageIcon(
         RoulettePanel.class.getResource("/games/roulette/images/rouletteback.png")
@@ -53,7 +60,8 @@ public class RoulettePanel extends JPanel{
         JPanel spinnerPanel = new JPanel();
         ImageIcon spinnerOriginal = new ImageIcon(getClass().getResource("/games/roulette/images/spinner.png"));
         Image spinnerScaled = spinnerOriginal.getImage().getScaledInstance(400,400, Image.SCALE_REPLICATE);
-        JLabel spinner = new JLabel(new ImageIcon(spinnerScaled));
+        ImageIcon spinnerNew = new ImageIcon(spinnerScaled);
+        JLabel spinner = new JLabel(spinnerNew);
         spinnerPanel.add(spinner);
         JPanel tablePanel = new JPanel(new GridBagLayout());
 
@@ -264,6 +272,58 @@ public class RoulettePanel extends JPanel{
         bottomTopOfTable.setOpaque(false);
         bottomBottomOfTable.setOpaque(false);
         chipSelection.setOpaque(false);
+
+        spin.addActionListener(e->{
+            ImageIcon spinIconOriginal = new ImageIcon(getClass().getResource("/games/roulette/images/rouletteWheel.gif"));
+            Image scaled = spinIconOriginal.getImage().getScaledInstance(400,400,Image.SCALE_REPLICATE);
+            spinner.setIcon(new ImageIcon(scaled));
+            spin.setEnabled(false);
+            Timer timer = new Timer(4000, event ->{
+                spinner.setIcon(spinnerNew);
+                rouletteGame.spin();
+                showSpinResult("The wheel landed on " + rouletteGame.getNumber() + "! You won $");
+                spin.setEnabled(true);
+            });
+            timer.setRepeats(false);
+            timer.start();
+            
+        });
+    }
+
+    private void showSpinResult(String resultText){
+        JDialog dialog = new JDialog(SwingUtilities.getWindowAncestor(this), "Spin Result", Dialog.ModalityType.APPLICATION_MODAL);
+        dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        
+        JPanel content = new JPanel(new BorderLayout(0,16));
+        content.setBackground(CasinoColors.DEEP_BURGUNDY);
+        content.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(CasinoColors.GOLDEN_YELLOW, 3), BorderFactory.createEmptyBorder(20,24,20,24)));
+
+        JLabel title = new JLabel("SPIN RESULT", SwingConstants.CENTER);
+        title.setFont(new Font(Font.MONOSPACED, Font.BOLD, 28));
+        title.setForeground(CasinoColors.GOLDEN_YELLOW);
+
+        JLabel message = new JLabel(resultText, SwingConstants.CENTER);
+        message.setFont(new Font(Font.MONOSPACED, Font.BOLD, 18));
+        message.setForeground(CasinoColors.PALE_CREAM);
+
+        JButton continueButton = new JButton("CONTINUE");
+        continueButton.setBackground(CasinoColors.RASPBERRY);
+        continueButton.setForeground(CasinoColors.PALE_CREAM);
+        continueButton.setFont(new Font(Font.MONOSPACED, Font.BOLD, 16));
+        continueButton.addActionListener(e -> dialog.dispose());
+
+        content.add(title, BorderLayout.NORTH);
+        content.add(message, BorderLayout.CENTER);
+        content.add(continueButton, BorderLayout.SOUTH);
+
+        dialog.setContentPane(content);
+        dialog.setSize(440,240);
+        dialog.setResizable(false);
+        dialog.setLocationRelativeTo(this);
+        dialog.getRootPane().setDefaultButton(continueButton);
+        dialog.setVisible(true);
+
+
     }
     
 }
