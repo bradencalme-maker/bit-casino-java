@@ -223,12 +223,16 @@ public class RoulettePanel extends JPanel{
         chipSelection.setPreferredSize(new Dimension(100,150));
         JButton spin = new JButton("Spin");
         chipSelection.add(spin);
+        JToggleButton[] chips = new JToggleButton[5];
         String[] chipsValue = {"1","10","100","250","500"};
         String[] imageLocation = {"/games/roulette/images/chip1.png", "/games/roulette/images/chip10.png", "/games/roulette/images/chip100.png","/games/roulette/images/chip250.png","/games/roulette/images/chip500.png"};
         for(int i =0; i < chipsValue.length; i++){
             ImageIcon chipIconOriginal = new ImageIcon(getClass().getResource(imageLocation[i]));
             Image scaled = chipIconOriginal.getImage().getScaledInstance(150,150,Image.SCALE_REPLICATE);
             JToggleButton chip = new JToggleButton(new ImageIcon(scaled));
+            chip.setBorderPainted(false);
+            chip.setContentAreaFilled(false); 
+            chips[i] = chip;
             chipSelection.add(chip);
         }
 
