@@ -1,6 +1,8 @@
 package games.roulette;
 
 import javax.swing.JPanel;
+
+import menu.CasinoColors;
 import menu.CasinoFrame;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -22,16 +24,16 @@ import java.awt.Image;
 import menu.GameHeaderPanel;
 import menu.GameNavigationPanel;
 import player.GameSession;
+import java.awt.Font;
 
 
 public class RoulettePanel extends JPanel{
 
     private GameHeaderPanel header;
     private GameNavigationPanel navigation;
-    private GameSession gameSession;
 
     private final Image background = new ImageIcon(
-        RoulettePanel.class.getResource("/games/roulette/images/retro-pixel-roulette.png")
+        RoulettePanel.class.getResource("/games/roulette/images/rouletteback.png")
     ).getImage();
 
     @Override
@@ -48,36 +50,13 @@ public class RoulettePanel extends JPanel{
         navigation = new GameNavigationPanel(frame);
 
         JPanel gamePanel = new JPanel(new GridLayout(1,2,10,0));
-
-
-        // JPanel navigationPanel = new JPanel(new GridLayout(2,1,0,0));
-        // navigationPanel.setPreferredSize(new Dimension(50,50));
-
-        // JButton lobby = new JButton();
-        // lobby.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-        // navigationPanel.add(lobby);
-
-        // JButton quit = new JButton();
-        // quit.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-        // navigationPanel.add(quit);
-
-        // JPanel playerStat = new JPanel(new GridLayout(1,4,0,0));
-        // JLabel gameName = new JLabel("GameName",JLabel.CENTER);
-        // JLabel names = new JLabel("Name",JLabel.CENTER);
-        // JLabel credits = new JLabel("Credits",JLabel.CENTER);
-        // JLabel tokens = new JLabel("tokens",JLabel.CENTER);
-        // gameName.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-        // names.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-        // credits.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-        // tokens.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-        // playerStat.add(gameName);
-        // playerStat.add(names);
-        // playerStat.add(credits);
-        // playerStat.add(tokens);
-
-
         JPanel spinnerPanel = new JPanel();
+        ImageIcon spinnerOriginal = new ImageIcon(getClass().getResource("/games/roulette/images/spinner.png"));
+        Image spinnerScaled = spinnerOriginal.getImage().getScaledInstance(400,400, Image.SCALE_REPLICATE);
+        JLabel spinner = new JLabel(new ImageIcon(spinnerScaled));
+        spinnerPanel.add(spinner);
         JPanel tablePanel = new JPanel(new GridBagLayout());
+
         tablePanel.setBorder(BorderFactory.createEmptyBorder(100, 0, 100, 50));
         gamePanel.add(spinnerPanel);
         gamePanel.add(tablePanel);
@@ -130,10 +109,16 @@ public class RoulettePanel extends JPanel{
 
         JButton doubleZero = new JButton("00");
         doubleZero.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        doubleZero.setBorderPainted(false);
+        doubleZero.setContentAreaFilled(false);
+        doubleZero.setForeground(new Color(0,0,0,0));
         topOfTableLeft.add(doubleZero);
 
         JButton zero = new JButton("0");
         zero.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        zero.setBorderPainted(false);
+        zero.setContentAreaFilled(false);
+        zero.setForeground(new Color(0,0,0,0));
         topOfTableLeft.add(zero);
 
 
@@ -152,11 +137,17 @@ public class RoulettePanel extends JPanel{
                 squares[count] = label;
                 count++;
                 label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+                label.setBorderPainted(false);
+                label.setContentAreaFilled(false);
+                label.setForeground(new Color(0,0,0,0));
                 topOfTableRight.add(label);
             }
             name = String.valueOf(3-i);
             JButton label = new JButton(name+ist[i]);
+            label.setBorderPainted(false);
+            label.setContentAreaFilled(false);
             label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+            label.setForeground(new Color(0,0,0,0));
             topOfTableRight.add(label);
         }
 
@@ -181,6 +172,9 @@ public class RoulettePanel extends JPanel{
         for(int i = 0; i <3; i++){
             JButton label = new JButton(bettingRanges[i]);
             label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+            label.setBorderPainted(false);
+            label.setContentAreaFilled(false);
+            label.setForeground(new Color(0,0,0,0));
             bottomTopOfTable.add(label);
         }
         
@@ -201,28 +195,48 @@ public class RoulettePanel extends JPanel{
         for(int i=0; i <2;i++){
             JButton label = new JButton(outsideBets[i]);
             label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+            label.setBorderPainted(false);
+            label.setContentAreaFilled(false);
+            label.setForeground(new Color(0,0,0,0));
             bottomBottomOfTable.add(label);
         }
 
         JButton red = new JButton("RED");
         red.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        red.setBorderPainted(false);
+        red.setContentAreaFilled(false); 
+        red.setForeground(new Color(0,0,0,0));
         bottomBottomOfTable.add(red);
 
         JButton black = new JButton("BLACK");
         black.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        black.setBorderPainted(false);
+        black.setContentAreaFilled(false); 
+        black.setForeground(new Color(0,0,0,0));
         bottomBottomOfTable.add(black);
 
         for(int i=4; i <6;i++){
             JButton label = new JButton(outsideBets[i]);
             label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+            label.setBorderPainted(false);
+            label.setContentAreaFilled(false); 
+            label.setForeground(new Color(0,0,0,0));
             bottomBottomOfTable.add(label);
         }
 
 
-        JPanel chipSelection = new JPanel(new GridLayout(1,6,0,0));
+        JPanel chipSelection = new JPanel(new GridLayout(1,7,0,0));
         chipSelection.setPreferredSize(new Dimension(100,150));
         JButton spin = new JButton("Spin");
+        spin.setFont(new Font("Monospaced", Font.BOLD, 36));
+        spin.setForeground(CasinoColors.GOLDEN_YELLOW);
+        spin.setBackground(CasinoColors.RASPBERRY);
+        spin.setBorder(BorderFactory.createLineBorder(CasinoColors.GOLDEN_YELLOW, 2));
         chipSelection.add(spin);
+        JLabel betAmount = new JLabel("$____", JLabel.CENTER);
+        betAmount.setFont(new Font("Monospaced", Font.BOLD, 18));
+        betAmount.setForeground(CasinoColors.GOLDEN_YELLOW);
+        chipSelection.add(betAmount);
         JToggleButton[] chips = new JToggleButton[5];
         String[] chipsValue = {"1","10","100","250","500"};
         String[] imageLocation = {"/games/roulette/images/chip1.png", "/games/roulette/images/chip10.png", "/games/roulette/images/chip100.png","/games/roulette/images/chip250.png","/games/roulette/images/chip500.png"};
@@ -230,9 +244,9 @@ public class RoulettePanel extends JPanel{
             ImageIcon chipIconOriginal = new ImageIcon(getClass().getResource(imageLocation[i]));
             Image scaled = chipIconOriginal.getImage().getScaledInstance(150,150,Image.SCALE_REPLICATE);
             JToggleButton chip = new JToggleButton(new ImageIcon(scaled));
-            chip.setBorderPainted(false);
-            chip.setContentAreaFilled(false); 
             chips[i] = chip;
+            chip.setBackground(CasinoColors.DEEP_BURGUNDY);
+            chip.setBorderPainted(false);
             chipSelection.add(chip);
         }
 
@@ -242,14 +256,14 @@ public class RoulettePanel extends JPanel{
         add(header, BorderLayout.NORTH);
         add(navigation, BorderLayout.WEST);
 
-        // gamePanel.setOpaque(false);
-        // spinnerPanel.setOpaque(false);
-        // tablePanel.setOpaque(false);
-        // topOfTableLeft.setOpaque(false);
-        // topOfTableRight.setOpaque(false);
-        // bottomTopOfTable.setOpaque(false);
-        // bottomBottomOfTable.setOpaque(false);
-        // chipSelection.setOpaque(false);
+        gamePanel.setOpaque(false);
+        spinnerPanel.setOpaque(false);
+        tablePanel.setOpaque(false);
+        topOfTableLeft.setOpaque(false);
+        topOfTableRight.setOpaque(false);
+        bottomTopOfTable.setOpaque(false);
+        bottomBottomOfTable.setOpaque(false);
+        chipSelection.setOpaque(false);
     }
     
 }
