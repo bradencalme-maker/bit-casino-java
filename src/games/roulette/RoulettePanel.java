@@ -30,16 +30,16 @@ public class RoulettePanel extends JPanel{
     private GameNavigationPanel navigation;
     private GameSession gameSession;
 
-    // private final Image background = new ImageIcon(
-    //     RoulettePanel.class.getResource("/games/roulette/images/retro-pixel-roulette.png")
-    // ).getImage();
+    private final Image background = new ImageIcon(
+        RoulettePanel.class.getResource("/games/roulette/images/retro-pixel-roulette.png")
+    ).getImage();
 
-    // @Override
-    // protected void paintComponent(Graphics g) {
-    //     super.paintComponent(g);
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
 
-    //     g.drawImage(background, 0, 0, getWidth(), getHeight(), this);
-    // }
+        g.drawImage(background, 0, 0, getWidth(), getHeight(), this);
+    }
 
     public RoulettePanel(CasinoFrame frame, GameSession gameSession){
         setLayout(new BorderLayout());

@@ -167,6 +167,7 @@ public class PlayerSelectPanel extends JPanel {
                 players.add(new Player(playersName.get(i)));
             }
             GameSession gameSession = new GameSession(players);
+            frame.intilaizeGames(gameSession);
             frame.showScreen("LOBBY");
         });
 

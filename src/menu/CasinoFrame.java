@@ -1,7 +1,14 @@
 package menu;
+
 import java.awt.CardLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import games.roulette.RoulettePanel;
+import games.slots.SlotsPanel;
+
+
+import player.GameSession;
+
 import java.awt.Dimension;
 
 
@@ -12,6 +19,8 @@ public class CasinoFrame extends JFrame {
     private JPanel splashPanel;
     private JPanel playerSelectPanel;
     private JPanel lobbyPanel;
+    private JPanel roulettePanel;
+    private GameSession gameSession;
 
     public CasinoFrame() {
         this.setTitle("Bit Casino");
@@ -30,11 +39,10 @@ public class CasinoFrame extends JFrame {
         this.add(mainPanel);
         playerSelectPanel = new PlayerSelectPanel(this);
 
-        lobbyPanel = new LobbyPanel(this);
-
         mainPanel.add(splashPanel, "SPLASH");
         mainPanel.add(playerSelectPanel, "PLAYER_SELECT");
-        mainPanel.add(lobbyPanel, "LOBBY");
+
+
 
         this.pack();
         this.setLocationRelativeTo(null);
@@ -48,6 +56,12 @@ public class CasinoFrame extends JFrame {
         cardLayout.show(mainPanel, screenName);
     }
 
+    public void intilaizeGames(GameSession gameSession){
+        this.gameSession = gameSession;
+        mainPanel.add(new LobbyPanel(this, gameSession), "LOBBY");
+        mainPanel.add(new RoulettePanel(this, gameSession), "ROULETTE");
+        mainPanel.add(new SlotsPanel(this, gameSession), "SLOTS");
+    }
     public static void main(String[] args) {
         CasinoFrame casino = new CasinoFrame();
 
