@@ -35,7 +35,6 @@ public class RoulettePanel extends JPanel{
     private GameHeaderPanel header;
     private GameNavigationPanel navigation;
     private RouletteGame rouletteGame = new RouletteGame();
-    private String selectedSquare = "";
     private int selectedChip = 1;
     private RouletteBet totalRouletteBet = new RouletteBet();
     private ArrayList<RouletteBet> bets = new ArrayList<>();
@@ -369,7 +368,6 @@ public class RoulettePanel extends JPanel{
         ActionListener selectSquare = event -> {
             JButton clicked = (JButton) event.getSource();
             usedSquares.add(clicked);
-            selectedSquare = clicked.getActionCommand();
             if(gameSession.getCurrentPlayer().getCredits() >= selectedChip){
                 ImageIcon placedChip = new ImageIcon(getClass().getResource(imageLocation[0]));
                 Image placedChipScaled;
