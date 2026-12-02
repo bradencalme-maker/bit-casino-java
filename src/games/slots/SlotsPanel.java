@@ -13,6 +13,7 @@ public class SlotsPanel extends JPanel {
     private GameHeaderPanel header;
     private GameNavigationPanel navigation;
     private JPanel gameContent;
+    private SlotsWinPanel winPanel;
 
     private SlotsGame slotsGame;
 
@@ -26,8 +27,10 @@ public class SlotsPanel extends JPanel {
         header = new GameHeaderPanel("BIT-SLOTS", gameSession);
         navigation = new GameNavigationPanel(frame);
         gameContent = new JPanel();
+        winPanel = new SlotsWinPanel();
 
         this.add(header, BorderLayout.NORTH);
+        this.add(winPanel, BorderLayout.EAST)
         this.add(navigation, BorderLayout.WEST);
         this.add(gameContent, BorderLayout.CENTER);
     }
