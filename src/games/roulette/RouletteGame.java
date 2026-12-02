@@ -32,4 +32,8 @@ public class RouletteGame {
     public String getNumber(){
         return number;
     }
+
+    public char getColor(){
+        return color;
+    }
 }
