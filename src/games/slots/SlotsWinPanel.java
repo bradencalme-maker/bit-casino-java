@@ -9,6 +9,7 @@ import javax.swing.JLabel;
 import javax.swing.Box;
 import java.awt.Font;
 import java.awt.Component;
+import javax.swing.SwingConstants;
 
 /** Displays the most recent slots win. */
 public class SlotsWinPanel extends JPanel {
@@ -25,7 +26,7 @@ public class SlotsWinPanel extends JPanel {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
         JLabel title = new JLabel("LAST WIN");
-        winType = new JLabel(formatVertical("JACKPOT"));
+        winType = new JLabel(formatVertical(""));
 
         styleLabel(title);
         styleLabel(winType);
@@ -44,18 +45,28 @@ public class SlotsWinPanel extends JPanel {
     private void styleLabel(JLabel label) {
         label.setForeground(CasinoColors.GOLDEN_YELLOW);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
+        label.setHorizontalAlignment(SwingConstants.CENTER);
     }
 
     /** Formats the win type vertically. */
     private String formatVertical(String result) {
-        String text = "<html><center>";
+        String text = "<html><div style='text-align: center;'>";
 
         for (int i = 0; i < result.length(); i++) {
-            text += result.charAt(i) + "<br>";
+            text += result.charAt(i);
+
+            if (i < result.length() - 1) {
+                text += "<br>";
+            }
         }
 
-        text += "</center></html>";
+        text += "</div></html>";
 
         return text;
+    }
+
+    /** Updates the most recent win displayed. */
+    public void updateWin(String result) {
+        winType.setText(formatVertical(result));
     }
 }
