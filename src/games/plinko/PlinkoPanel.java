@@ -6,14 +6,28 @@ import java.awt.Dimension;
 import java.util.ArrayList;
 import javax.swing.JPanel;
 import javax.swing.Timer;
-
+import menu.CasinoColors;
+import java.awt.Font;
+import java.awt.FontMetrics;
 
 public class PlinkoPanel extends JPanel {
     
     Ball ball = new Ball(450, 75, 10);
     private final ArrayList<Peg> pegs = new ArrayList<>();
    
-    
+    private final String[] multipliers = {
+        "5x", "2x", "1x", "0.5x", "1x", "2x", "5x"
+    };
+
+    private final Color[] slotColors = {
+        CasinoColors.HOT_MAGENTA,
+        CasinoColors.AMBER_ORANGE,
+        CasinoColors.RASPBERRY,
+        CasinoColors.TEAL,
+        CasinoColors.RASPBERRY,
+        CasinoColors.AMBER_ORANGE,
+        CasinoColors.HOT_MAGENTA
+    };
 
     private void checkCollisions() {
 
@@ -73,7 +87,7 @@ public class PlinkoPanel extends JPanel {
 
         int rows = 10;
         int spacingX = 50;
-        int spacingY = 45;
+        int spacingY = 40;
 
         for (int row = 0; row < rows; row++) {
 
@@ -95,7 +109,6 @@ public class PlinkoPanel extends JPanel {
         }
 
 
-
         // 16 ms ≈ 60 FPS
         Timer timer = new Timer(16, e -> {
             for (int i = 0; i < 4; i++) {
@@ -113,8 +126,7 @@ public class PlinkoPanel extends JPanel {
         super.paintComponent(g);
 
         // Background
-        // Dark Green Background
-        g.setColor(Color.decode("#006400"));
+        g.setColor(CasinoColors.DEEP_BURGUNDY);
         g.fillRect(0, 0, getWidth(), getHeight());
 
         for (Peg peg : pegs) {
@@ -122,5 +134,38 @@ public class PlinkoPanel extends JPanel {
         }
 
         ball.draw(g);
+        drawSlots(g);
+    }
+    
+    private void drawSlots(Graphics g) {
+
+        int startX = 200;
+        int slotY = getHeight() - 55;
+        int totalWidth = 500;
+        int slotHeight = 45;
+
+        g.setFont(new Font("Arial", Font.BOLD, 14));
+
+        for (int i = 0; i < multipliers.length; i++) {
+
+            int x = startX + i * totalWidth / 7;
+            int slotWidth = (i + 1) * totalWidth / 7
+                    - i * totalWidth / 7;
+
+            g.setColor(slotColors[i]);
+            g.fillRect(x, slotY, slotWidth, slotHeight);
+
+            g.setColor(CasinoColors.DARK_PLUM);
+            g.drawRect(x, slotY, slotWidth, slotHeight);
+
+            g.setColor(CasinoColors.PALE_CREAM);
+
+            FontMetrics fm = g.getFontMetrics();
+
+            int textX = x + (slotWidth - fm.stringWidth(multipliers[i])) / 2;
+            int textY = slotY + (slotHeight + fm.getAscent()) / 2 - 2;
+
+            g.drawString(multipliers[i], textX, textY);
+        }
     }
 }

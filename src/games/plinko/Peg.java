@@ -1,6 +1,7 @@
 package games.plinko;
 import java.awt.Color;
 import java.awt.Graphics;
+import menu.CasinoColors;
 
 public class Peg {
 
@@ -15,7 +16,7 @@ public class Peg {
     }
 
     public void draw(Graphics g) {
-        g.setColor(Color.BLACK);
+        g.setColor(CasinoColors.GOLDEN_YELLOW);
         g.fillOval(x - radius, y - radius, radius * 2, radius * 2);
     }
 

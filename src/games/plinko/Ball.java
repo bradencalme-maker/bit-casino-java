@@ -1,6 +1,7 @@
 package games.plinko;
 import java.awt.Color;
 import java.awt.Graphics;
+import menu.CasinoColors;
 
 public class Ball {
     private double x, y;
@@ -42,7 +43,7 @@ public class Ball {
 
 
     public void draw(Graphics g) {
-        g.setColor(Color.RED);
+        g.setColor(CasinoColors.HOT_MAGENTA);
         g.fillOval((int)(x - radius), (int)(y - radius), radius * 2, radius * 2);
     }
 
