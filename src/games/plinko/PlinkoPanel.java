@@ -1,49 +1,74 @@
+package games.plinko;
+
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.Dimension;
 import java.util.ArrayList;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
-public class GamePanel extends JPanel {
 
-    Ball ball = new Ball(400, 75, 7);
+public class PlinkoPanel extends JPanel {
+    
+    Ball ball = new Ball(450, 75, 10);
     private final ArrayList<Peg> pegs = new ArrayList<>();
+   
+    
 
     private void checkCollisions() {
 
         for (Peg peg : pegs) {
 
             double dx = ball.getX() - peg.getX();
-            double dy = ball.getY() - peg.getY();   
+            double dy = ball.getY() - peg.getY();
 
             double distance = Math.sqrt(dx * dx + dy * dy);
-            double buffer = 4; // small buffer
 
-            double xMultiplier = 1.2;
-            double yMultiplier = -2;
+            double minDistance = ball.getRadius() + peg.getRadius() + 2;
 
-            if (distance < ball.getRadius() + peg.getRadius() + buffer) {
-                double impact_dx = ball.getX() - peg.getX();
+            if (distance < minDistance && distance > 0) {
 
-                double impactPosition = impact_dx / (ball.getRadius() + peg.getRadius());
+                double nx = dx / distance;
+                double ny = dy / distance;
 
-                double randomVariation = (Math.random() - 0.5) * 0.8;
+                // Push ball outside peg
+                double overlap = minDistance - distance;
 
-                ball.setVx(impactPosition * xMultiplier + randomVariation);
-                ball.setVy(yMultiplier - Math.random());
+                ball.setXY(
+                    ball.getX() + nx * (overlap + 1),
+                    ball.getY() + ny * (overlap + 1)
+                );
+
+                // Deflect horizontally based on which side was hit
+                double sideways = (Math.random() - 0.5) * 3.5;
+
+                ball.setVx(ball.getVx() * 0.15 + sideways);
+
+                // Maintain controlled downward movement
+                ball.setVy(Math.max(2.0, ball.getVy() * 0.5));
+
+                // Limit horizontal speed
+                if (ball.getVx() > 2.5) {
+                    ball.setVx(2.5);
+                }
+
+                if (ball.getVx() < -2.5) {
+                    ball.setVx(-2.5);
+                }
             }
         }
 
         if (ball.getY() > getHeight() - ball.getRadius()) {
-            ball.setVy(0);
             ball.setVx(0);
-            ball.setXY(400, 75);
+            ball.setVy(0);
+            ball.setXY(450, 75);
         }
     }
 
-    public GamePanel() {
-        
-        setBounds(0, 0, 820, 700);
+
+    public PlinkoPanel() {
+
+        setPreferredSize(new Dimension(900, 600));
         setBackground(Color.WHITE);
 
         int rows = 10;
@@ -56,16 +81,16 @@ public class GamePanel extends JPanel {
 
             for (int col = 0; col < pegsInRow; col++) {
 
-                int x = 200 + col * spacingX;
+                int x = 250 + col * spacingX;
 
                 // Offset every other row
                 if (row % 2 == 1) {
                     x += spacingX / 2;
                 }
 
-                int y = 100 + row * spacingY;
+                int y = 100 + row * spacingY;   
 
-                pegs.add(new Peg(x, y, 3));
+                pegs.add(new Peg(x, y, 5));
             }
         }
 

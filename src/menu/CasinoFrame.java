@@ -61,6 +61,7 @@ public class CasinoFrame extends JFrame {
         mainPanel.add(new LobbyPanel(this, gameSession), "LOBBY");
         mainPanel.add(new RoulettePanel(this, gameSession), "ROULETTE");
         mainPanel.add(new SlotsPanel(this, gameSession), "SLOTS");
+
     }
     public static void main(String[] args) {
         CasinoFrame casino = new CasinoFrame();

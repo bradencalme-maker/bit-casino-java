@@ -1,3 +1,4 @@
+package games.plinko;
 import java.awt.Color;
 import java.awt.Graphics;
 
@@ -13,16 +14,32 @@ public class Ball {
         this.radius = radius;
     }
 
+    
     public void update(double multiplier) {
+        // Apply gravity
         vy += gravity * multiplier;
 
+        // Limit falling speed
+        if (vy > 7) {
+            vy = 7;
+        }
+
+        if (vx > 3) {
+            vx = 3;
+        }
+
+        if (vx < -3) {
+            vx = -3;
+        }
+
+        // Apply slight air resistance
+        vx *= Math.pow(0.995, multiplier);
+
+        // Update position
         x += vx * multiplier;
         y += vy * multiplier;
-
-        // if (vy > 7) {
-        //     vy = 7;
-        // }
     }
+
 
     public void draw(Graphics g) {
         g.setColor(Color.RED);
