@@ -3,7 +3,7 @@ import java.util.ArrayList;
 
 
 public class RouletteBet {
-    private int betAmount;
+    private int betAmount = 0;
     private int winAmount;
     private ArrayList<String> numbersPresent = new ArrayList<>();
     private boolean oneToTwelve = false;
@@ -48,6 +48,10 @@ public class RouletteBet {
 
     public void setBet(int bet){
         betAmount = bet;
+    }
+    
+    public int getBet(){
+        return betAmount;
     }
 
     public int getWinAmount(){

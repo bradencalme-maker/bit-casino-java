@@ -37,7 +37,7 @@ public class Player {
     }
 
     /** Updates the player's credits if the new amount is valid. */
-    void setCredits(int newCredits) {
+    public void setCredits(int newCredits) {
         if (newCredits < 0) {
             throw new IllegalArgumentException(
                 "Credits cannot be negative!"
@@ -47,7 +47,7 @@ public class Player {
     }
 
     /** Updates the player's play tokens if the new amount is valid. */
-    void setPlayTokens(int newPlayTokens) {
+    public void setPlayTokens(int newPlayTokens) {
         if (newPlayTokens < 0){
             throw new IllegalArgumentException (
                 "Cannot set play tokens below 0!"
