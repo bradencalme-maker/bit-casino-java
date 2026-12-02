@@ -18,7 +18,7 @@ public class RouletteGame {
             } else if(spunNumber == red[i]){
                 color = 'r';
                 number = String.valueOf(red[i]);
-            }else{
+            }else if(spunNumber == 0 || spunNumber == 37){
                 color = 'g';
                 if(spunNumber == 0){
                     number = "0";
@@ -29,7 +29,11 @@ public class RouletteGame {
         }
     }
 
-    public int getNumber(){
-        return Integer.parseInt(number);
+    public String getNumber(){
+        return number;
+    }
+
+    public char getColor(){
+        return color;
     }
 }
