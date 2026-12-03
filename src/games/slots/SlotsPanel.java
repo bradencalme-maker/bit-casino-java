@@ -101,6 +101,24 @@ public class SlotsPanel extends JPanel {
         gameContent.add(betLabel);
         gameContent.add(betField);
         gameContent.add(spinButton);
+
+        betField.getDocument().addDocumentListener(new DocumentListener() {
+
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                updateSpinButton();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                updateSpinButton();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                updateSpinButton();
+            }
+        });
     }
 
     /** Checks whether the entered bet is valid. */
@@ -119,5 +137,10 @@ public class SlotsPanel extends JPanel {
         } catch (NumberFormatException e) {
             return false;
         }
+    }
+
+    /** Enables the spin button only when the bet is valid. */
+    private void updateSpinButton() {
+        spinButton.setEnabled(isValidBet());
     }
 }
