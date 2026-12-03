@@ -9,6 +9,17 @@ import player.GameSession;
 import java.awt.Graphics;
 import java.awt.Image;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JTextField;
+import javax.swing.JLabel;
+import javax.swing.BorderFactory;
+import javax.swing.event.DocumentListener;
+import javax.swing.event.DocumentEvent;
+import java.awt.Font;
+import menu.CasinoColors;
+import player.Player;
+import player.CreditAndTokenManager;
+import java.awt.event.HierarchyEvent;
 
 public class SlotsPanel extends JPanel {
 
@@ -17,6 +28,10 @@ public class SlotsPanel extends JPanel {
     private GameNavigationPanel navigation;
     private JPanel gameContent;
     private SlotsWinPanel winPanel;
+    private JTextField betField;
+    private JButton spinButton;
+
+    private CreditAndTokenManager manager = new CreditAndTokenManager();
 
     private SlotsGame slotsGame;
     private Image backgroundImage = new ImageIcon(
@@ -48,5 +63,61 @@ public class SlotsPanel extends JPanel {
         this.add(winPanel, BorderLayout.EAST);
         this.add(navigation, BorderLayout.WEST);
         this.add(gameContent, BorderLayout.CENTER);
+
+        setupBetControls();
+    }
+
+    /** Creates the betting controls and spin button. */
+    private void setupBetControls() {
+        JLabel betLabel = new JLabel("BET:");
+        betLabel.setForeground(CasinoColors.GOLDEN_YELLOW);
+        betLabel.setFont(new Font("Monospaced", Font.BOLD, 24));
+        betLabel.setBounds(150, 460, 80, 50);
+
+        betField = new JTextField("0");
+        betField.setFont(new Font("Monospaced", Font.BOLD, 24));
+        betField.setHorizontalAlignment(JTextField.CENTER);
+        betField.setBackground(CasinoColors.DARK_PLUM);
+        betField.setForeground(CasinoColors.GOLDEN_YELLOW);
+        betField.setCaretColor(CasinoColors.GOLDEN_YELLOW);
+
+        betField.setBorder(BorderFactory.createLineBorder(
+            CasinoColors.GOLDEN_YELLOW, 2));
+
+        betField.setBounds(230, 460, 180, 50);
+
+        spinButton = new JButton("SPIN");
+        spinButton.setBackground(CasinoColors.RASPBERRY);
+        spinButton.setForeground(CasinoColors.GOLDEN_YELLOW);
+        spinButton.setFont(new Font("Monospaced", Font.BOLD, 24));
+
+        spinButton.setBorder(BorderFactory.createLineBorder(
+            CasinoColors.GOLDEN_YELLOW, 2));
+
+        spinButton.setFocusPainted(false);
+        spinButton.setBounds(460, 460, 180, 50);
+        spinButton.setEnabled(false);
+
+        gameContent.add(betLabel);
+        gameContent.add(betField);
+        gameContent.add(spinButton);
+    }
+
+    /** Checks whether the entered bet is valid. */
+    private boolean isValidBet() {
+        try {
+            int betAmount = Integer.parseInt(betField.getText().trim());
+
+            Player player = gameSession.getCurrentPlayer();
+
+            return manager.validateBet(
+                player.getCredits(),
+                player.getPlayTokens(),
+                betAmount
+            );
+
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 }
