@@ -30,6 +30,7 @@ public class SlotsPanel extends JPanel {
     private SlotsWinPanel winPanel;
     private JTextField betField;
     private JButton spinButton;
+    private CasinoFrame frame;
 
     private CreditAndTokenManager manager = new CreditAndTokenManager();
 
@@ -39,6 +40,7 @@ public class SlotsPanel extends JPanel {
     ).getImage();
 
     public SlotsPanel(CasinoFrame frame, GameSession gameSession) {
+        this.frame = frame;
         this.gameSession = gameSession;
 
         setLayout(new BorderLayout());
@@ -65,6 +67,13 @@ public class SlotsPanel extends JPanel {
         this.add(gameContent, BorderLayout.CENTER);
 
         setupBetControls();
+
+        this.addHierarchyListener(e -> {
+            if ((e.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0
+                    && this.isShowing()) {
+                updateSpinButton();
+            }
+        });
     }
 
     /** Creates the betting controls and spin button. */
@@ -119,6 +128,8 @@ public class SlotsPanel extends JPanel {
                 updateSpinButton();
             }
         });
+
+        spinButton.addActionListener(e -> handleSpin());
     }
 
     /** Checks whether the entered bet is valid. */
@@ -142,5 +153,41 @@ public class SlotsPanel extends JPanel {
     /** Enables the spin button only when the bet is valid. */
     private void updateSpinButton() {
         spinButton.setEnabled(isValidBet());
+    }
+
+    /** Places the bet and spins the slot machine. */
+    private void handleSpin() {
+        if (!isValidBet()) {
+            return;
+        }
+
+        int betAmount = Integer.parseInt(betField.getText().trim());
+        Player player = gameSession.getCurrentPlayer();
+
+        if (manager.placeBet(player, betAmount)) {
+            slotsGame.spin(betAmount);
+
+            header.refresh();
+
+            winPanel.updateWin(
+                slotsGame.getLastWinType().replace("_", " ")
+            );
+
+            betField.setText("0");
+            checkPlayerFinished();
+        }
+    }
+
+    /** Checks if the current player or game has finished. */
+    private void checkPlayerFinished() {
+        if (gameSession.isPlayerFinished()) {
+            gameSession.switchCurrentPlayer();
+
+            if (gameSession.checkIfGameFinished()) {
+                frame.showScreen("RESULTS");
+            } else {
+                frame.showScreen("LOBBY");
+            }
+        }
     }
 }
