@@ -160,12 +160,12 @@ public class SlotsPanel extends JPanel {
 
     /** Enables the spin button only when the bet is valid. */
     private void updateSpinButton() {
-        spinButton.setEnabled(isValidBet());
+        spinButton.setEnabled(!spinning && isValidBet());
     }
 
     /** Places the bet and spins the slot machine. */
     private void handleSpin() {
-        if (!isValidBet()) {
+        if (spinning || !isValidBet()) {
             return;
         }
 
@@ -173,16 +173,45 @@ public class SlotsPanel extends JPanel {
         Player player = gameSession.getCurrentPlayer();
 
         if (manager.placeBet(player, betAmount)) {
+            spinning = true;
+
+            spinButton.setEnabled(false);
+            betField.setEnabled(false);
+            setNavigationEnabled(false);
+
             slotsGame.spin(betAmount);
 
-            header.refresh();
+            animateReels();
+        }
+    }
 
-            winPanel.updateWin(
-                slotsGame.getLastWinType().replace("_", " ")
-            );
+    /** Updates the interface after the spin animation finishes. */
+    private void finishSpin() {
+        updateReels();
 
-            betField.setText("0");
-            checkPlayerFinished();
+        header.refresh();
+
+        winPanel.updateWin(
+            slotsGame.getLastWinType().replace("_", " ")
+        );
+
+        betField.setText("0");
+
+        spinning = false;
+
+        betField.setEnabled(true);
+        setNavigationEnabled(true);
+        updateSpinButton();
+
+        checkPlayerFinished();
+    }
+
+    /** Enables or disables the navigation buttons. */
+    private void setNavigationEnabled(boolean enabled) {
+        for (java.awt.Component component : navigation.getComponents()) {
+            if (component instanceof JButton) {
+                component.setEnabled(enabled);
+            }
         }
     }
 
@@ -251,5 +280,39 @@ public class SlotsPanel extends JPanel {
         for (int i = 0; i < reelLabels.length; i++) {
             reelLabels[i].setIcon(reelImages.get(results[i]));
         }
+    }
+
+    /** Animates the reels before displaying their final results. */
+    private void animateReels() {
+        String[] results = slotsGame.getReels();
+
+        String[] symbols = {
+            "CHERRY", "BELL", "LEMON", "SEVEN", "SPIKE"
+        };
+
+        int[] stopTimes = {1000, 1500, 2000};
+
+        long startTime = System.currentTimeMillis();
+
+        Timer timer = new Timer(80, e -> {
+            long elapsed = System.currentTimeMillis() - startTime;
+
+            for (int i = 0; i < reelLabels.length; i++) {
+                if (elapsed < stopTimes[i]) {
+                    String symbol = symbols[random.nextInt(symbols.length)];
+
+                    reelLabels[i].setIcon(reelImages.get(symbol));
+                } else {
+                    reelLabels[i].setIcon(reelImages.get(results[i]));
+                }
+            }
+
+            if (elapsed >= stopTimes[2]) {
+                ((Timer) e.getSource()).stop();
+                finishSpin();
+            }
+        });
+
+        timer.start();
     }
 }
