@@ -20,6 +20,9 @@ import menu.CasinoColors;
 import player.Player;
 import player.CreditAndTokenManager;
 import java.awt.event.HierarchyEvent;
+import java.util.HashMap;
+import java.util.Random;
+import javax.swing.Timer;
 
 public class SlotsPanel extends JPanel {
 
@@ -31,9 +34,11 @@ public class SlotsPanel extends JPanel {
     private JTextField betField;
     private JButton spinButton;
     private CasinoFrame frame;
-
+    private JLabel[] reelLabels = new JLabel[3];
+    private HashMap<String, ImageIcon> reelImages = new HashMap<>();
+    private Random random = new Random();
+    private boolean spinning = false;
     private CreditAndTokenManager manager = new CreditAndTokenManager();
-
     private SlotsGame slotsGame;
     private Image backgroundImage = new ImageIcon(
     "src/games/slots/slots_assets/slot_machine.png"
@@ -67,6 +72,9 @@ public class SlotsPanel extends JPanel {
         this.add(gameContent, BorderLayout.CENTER);
 
         setupBetControls();
+        loadReelImages();
+        setupReels();
+        updateReels();
 
         this.addHierarchyListener(e -> {
             if ((e.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0
@@ -188,6 +196,60 @@ public class SlotsPanel extends JPanel {
             } else {
                 frame.showScreen("LOBBY");
             }
+        }
+    }
+
+    /** Loads and scales an individual reel image. */
+    private ImageIcon loadReelImage(String path) {
+        Image image = new ImageIcon(path).getImage();
+
+        Image scaledImage = image.getScaledInstance(
+            110, 110, Image.SCALE_FAST);
+
+        return new ImageIcon(scaledImage);
+    }
+
+    /** Loads the five slot machine symbol images. */
+    private void loadReelImages() {
+        String path = "src/games/slots/slots_assets/";
+
+        reelImages.put("CHERRY",
+            loadReelImage(path + "bit_style_cherry.png"));
+
+        reelImages.put("BELL",
+            loadReelImage(path + "bit_style_bell.png"));
+
+        reelImages.put("LEMON",
+            loadReelImage(path + "bit_style_lemon.png"));
+
+        reelImages.put("SEVEN",
+            loadReelImage(path + "bit_style_seven.png"));
+
+        reelImages.put("SPIKE",
+            loadReelImage(path + "bit_style_spike.png"));
+    }
+
+    /** Creates and positions the three slot machine reels. */
+    private void setupReels() {
+        for (int i = 0; i < reelLabels.length; i++) {
+            reelLabels[i] = new JLabel();
+
+            reelLabels[i].setBounds(
+                188 + (i * 156), 180, 110, 110);
+
+            reelLabels[i].setHorizontalAlignment(JLabel.CENTER);
+            reelLabels[i].setVerticalAlignment(JLabel.CENTER);
+
+            gameContent.add(reelLabels[i]);
+        }
+    }
+
+    /** Updates the displayed reel images. */
+    private void updateReels() {
+        String[] results = slotsGame.getReels();
+
+        for (int i = 0; i < reelLabels.length; i++) {
+            reelLabels[i].setIcon(reelImages.get(results[i]));
         }
     }
 }
