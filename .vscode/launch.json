@@ -8,9 +8,8 @@
       "type": "java",
       "name": "CasinoFrame",
       "request": "launch",
-      "mainClass": "menu.CasinoFrame",
-      "projectName": "KingsOfCPSC224_1cf09a04"
-    },
+      "mainClass": "menu.CasinoFrame"
+      },
     {
       "type": "java",
       "name": "PlinkoPreview",
