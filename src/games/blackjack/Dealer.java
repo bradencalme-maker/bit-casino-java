@@ -30,7 +30,7 @@ public class Dealer{
     public String[][] getDealersHand(){
         ArrayList<ArrayList<String>> tmp = new ArrayList<>();
         int idx = 0;
-        while(this.hand[idx] != null){
+        while(idx < this.hand.length && this.hand[idx][0] != null){
             ArrayList<String> row = new ArrayList<>();
             if(this.hand[idx] == null){
                 break;

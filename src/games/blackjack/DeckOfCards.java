@@ -10,7 +10,7 @@ public class DeckOfCards{
     
     private void populateDeck(){
         String[] cardColor = {"Red", "Black"};
-        String[] cardType = {"Diamond", "Hearts", "Spades", "Clubs"};
+        String[] cardType = {"Diamonds", "Hearts", "Spades", "Clubs"};
         String[] cardFace = {"Jack", "Queen", "King", "Default"};
         String[] cardNumber = {"2", "3", "4", "5", "6", "7", "8", "9", "10"};
 
@@ -89,7 +89,7 @@ public class DeckOfCards{
         String[] card = new String[4];
         String idx = "";
         int id = 51;
-        while (true){
+        while (id >= 0){
             idx = this.deck[id][0];
             if(idx == null){
                 id--;
@@ -101,10 +101,10 @@ public class DeckOfCards{
                     this.deck[id][i] = null;
                 }
                 this.cardsLeft--;
-                break;
+                return card;
             }
         }
-        return card; //could be null
+        return null; 
     }
     public int getCardAmount(){
         return this.cardsLeft;
