@@ -31,4 +31,13 @@ public class CreditAndTokenManager {
             player.setCredits(currentPlayerCredits + winnings);
         }
     }
+
+    public boolean purchasePlinkoBalls(Player player) {
+        if (player.getPlayTokens() < 1) {
+            return false;
+        }
+        
+        player.setPlayTokens(player.getPlayTokens() - 1);
+        return true;
+    }
 }
