@@ -8,13 +8,14 @@ public class Ball {
     private double vx = 0, vy = 0;
     private final int radius;
     private final double gravity = 0.4;
+    private final int betAmount;
 
-    public Ball(double x, double y, int radius) {
+    public Ball(double x, double y, int radius, int betAmount) {
         this.x = x;
         this.y = y;
         this.radius = radius;
+        this.betAmount = betAmount;
     }
-
     
     public void update(double multiplier) {
         // Apply gravity
@@ -78,5 +79,9 @@ public class Ball {
     public void setXY(double x, double y) {
         this.x = x;
         this.y = y;
+    }
+
+    public int getBetAmount() {
+        return betAmount;
     }
 }

@@ -52,6 +52,10 @@ public class PlinkoPanel extends JPanel {
         "5x", "2x", "1x", "0.5x", "1x", "2x", "5x"
     };
 
+    private final double[] slotMultipliers = {
+        5.0, 2.0, 1.0, 0.5, 1.0, 2.0, 5.0
+    };
+
     private final Color[] slotColors = {
         CasinoColors.HOT_MAGENTA,
         CasinoColors.AMBER_ORANGE,
@@ -110,6 +114,30 @@ public class PlinkoPanel extends JPanel {
         }
 
         return false;
+    }
+
+    private void awardWinnings(Ball ball) {
+        int startX = 100;
+        int totalWidth = 500;
+
+        int slotIndex = (int) ((ball.getX() - startX) / (totalWidth / 7.0));
+
+        // Keep the index within the seven available slots
+        slotIndex = Math.max(0, Math.min(6, slotIndex));
+
+        double multiplier = slotMultipliers[slotIndex];
+
+        int winnings = (int) Math.round(ball.getBetAmount() * multiplier);
+
+        Player player = gameSession.getCurrentPlayer();
+        player.setCredits(player.getCredits() + winnings);
+
+        header.refresh();
+
+        System.out.println(
+            "Ball landed in " + slotMultipliers[slotIndex]
+            + "! Won " + winnings + " credits."
+        );
     }
 
     public PlinkoPanel(CasinoFrame frame, GameSession gameSession) {
@@ -207,7 +235,6 @@ public class PlinkoPanel extends JPanel {
         });
 
         dropButton.addActionListener(e -> {
-
             Player player = gameSession.getCurrentPlayer();
 
             if (ballsRemaining <= 0) {
@@ -234,7 +261,7 @@ public class PlinkoPanel extends JPanel {
             ballsRemaining--;
 
             // Create a new independent ball
-            Ball newBall = new Ball(350, 75, 10);
+            Ball newBall = new Ball(350, 75, 10, betAmount);
 
             newBall.setVx((Math.random() - 0.5) * 1.5);
             newBall.setVy(0);
@@ -285,6 +312,7 @@ public class PlinkoPanel extends JPanel {
                     ball.update(0.25);
 
                     if (checkCollisions(ball)) {
+                        awardWinnings(ball);
                         iterator.remove();
                         break;
                     }
