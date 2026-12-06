@@ -1,19 +1,31 @@
 package games.plinko;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Graphics;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.Graphics;
 import java.util.ArrayList;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 import menu.CasinoColors;
-import java.awt.Font;
-import java.awt.FontMetrics;
+import menu.CasinoFrame;
+import menu.GameHeaderPanel;
+import menu.GameNavigationPanel;
+import player.GameSession;
 
 public class PlinkoPanel extends JPanel {
+    private GameHeaderPanel header;
+    private GameNavigationPanel navigation;
+
+    private JPanel boardPanel;
     
     Ball ball = new Ball(450, 75, 10);
     private final ArrayList<Peg> pegs = new ArrayList<>();
+
+    private CasinoFrame frame;
+    private GameSession gameSession;
    
     private final String[] multipliers = {
         "5x", "2x", "1x", "0.5x", "1x", "2x", "5x"
@@ -72,7 +84,7 @@ public class PlinkoPanel extends JPanel {
             }
         }
 
-        if (ball.getY() > getHeight() - ball.getRadius()) {
+        if (ball.getY() > boardPanel.getHeight() - ball.getRadius()) {
             ball.setVx(0);
             ball.setVy(0);
             ball.setXY(450, 75);
@@ -80,8 +92,35 @@ public class PlinkoPanel extends JPanel {
     }
 
 
-    public PlinkoPanel() {
+    public PlinkoPanel(CasinoFrame frame, GameSession gameSession) {
+        this.frame = frame;
+        this.gameSession = gameSession;
 
+        setLayout(new BorderLayout());
+
+        header = new GameHeaderPanel("PLINKO", gameSession);
+        navigation = new GameNavigationPanel(frame);
+
+        add(header, BorderLayout.NORTH);
+        add(navigation, BorderLayout.WEST);
+
+        boardPanel = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+
+                g.setColor(CasinoColors.DEEP_BURGUNDY);
+                g.fillRect(0, 0, boardPanel.getWidth(), boardPanel.getHeight());
+
+                for (Peg peg : pegs) {
+                    peg.draw(g);
+                }
+
+                ball.draw(g);
+                drawSlots(g);
+            }
+        };
+        add(boardPanel, BorderLayout.CENTER);
         setPreferredSize(new Dimension(900, 600));
         setBackground(Color.WHITE);
 
@@ -116,31 +155,15 @@ public class PlinkoPanel extends JPanel {
                 checkCollisions();
             }
 
-            repaint();
+            boardPanel.repaint();
         });
         timer.start();
-    }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-
-        // Background
-        g.setColor(CasinoColors.DEEP_BURGUNDY);
-        g.fillRect(0, 0, getWidth(), getHeight());
-
-        for (Peg peg : pegs) {
-            peg.draw(g);
-        }
-
-        ball.draw(g);
-        drawSlots(g);
     }
     
     private void drawSlots(Graphics g) {
 
         int startX = 200;
-        int slotY = getHeight() - 55;
+        int slotY = boardPanel.getHeight() - 55;
         int totalWidth = 500;
         int slotHeight = 45;
 
