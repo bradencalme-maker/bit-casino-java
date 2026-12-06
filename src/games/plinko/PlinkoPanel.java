@@ -36,6 +36,8 @@ public class PlinkoPanel extends JPanel {
     private JTextField betField;
     private JLabel ballsLabel;
 
+    private JLabel messageLabel;
+
     private final ArrayList<Ball> balls = new ArrayList<>();
     private final ArrayList<Peg> pegs = new ArrayList<>();
 
@@ -134,7 +136,7 @@ public class PlinkoPanel extends JPanel {
 
         header.refresh();
 
-        System.out.println(
+        messageLabel.setText(
             "Ball landed in " + slotMultipliers[slotIndex]
             + "! Won " + winnings + " credits."
         );
@@ -207,6 +209,11 @@ public class PlinkoPanel extends JPanel {
         ballsLabel.setForeground(CasinoColors.PALE_CREAM);
         ballsLabel.setAlignmentX(CENTER_ALIGNMENT);
 
+        // Message label
+        messageLabel = new JLabel("");
+        messageLabel.setForeground(CasinoColors.PALE_CREAM);
+        messageLabel.setAlignmentX(CENTER_ALIGNMENT);
+
         // Add components
         controlPanel.add(buyBallsButton);
         controlPanel.add(Box.createVerticalStrut(35));
@@ -220,6 +227,9 @@ public class PlinkoPanel extends JPanel {
 
         controlPanel.add(Box.createVerticalStrut(25));
         controlPanel.add(ballsLabel);
+
+        controlPanel.add(Box.createVerticalStrut(15));
+        controlPanel.add(messageLabel);
 
         add(controlPanel, BorderLayout.EAST);
 
