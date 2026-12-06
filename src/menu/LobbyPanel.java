@@ -1,19 +1,12 @@
 package menu;
-import java.awt.Color;
-import java.awt.FontMetrics;
+import games.roulette.RoulettePanel;
+import java.awt.BorderLayout;
 import java.awt.Graphics;
 import java.awt.GridLayout;
-import javax.swing.BorderFactory;
+import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JTextField;
-import java.awt.Image;
-
-import games.roulette.RoulettePanel;
-
-import java.awt.BorderLayout;
 import player.GameSession;
 
 
@@ -51,13 +44,17 @@ public class LobbyPanel extends JPanel {
         lobby.add(BJ);
         lobby.add(plinko);
         lobby.add(roulette);
-
+        
         roulette.addActionListener(e -> {
             frame.showScreen("ROULETTE");
         });
 
         slots.addActionListener(e -> {
             frame.showScreen("SLOTS");
+        });
+
+        plinko.addActionListener(e -> {
+            frame.showScreen("PLINKO");
         });
 
         header = new GameHeaderPanel("LOBBY", gameSession);
