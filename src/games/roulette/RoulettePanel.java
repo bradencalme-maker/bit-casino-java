@@ -1,7 +1,6 @@
 package games.roulette;
 
 import javax.swing.JPanel;
-
 import menu.CasinoColors;
 import menu.CasinoFrame;
 import javax.swing.BorderFactory;
@@ -25,7 +24,7 @@ import player.GameSession;
 import java.awt.Font;
 import javax.swing.Timer;
 import java.awt.Dialog;
-import javax.swing.JDialog; //testststststs
+import javax.swing.JDialog;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import java.awt.event.ActionListener;
@@ -333,6 +332,15 @@ public class RoulettePanel extends JPanel{
                 }
                 totalRouletteBet.setBet(0);
                 usedSquares.clear();
+                if (gameSession.isPlayerFinished()){
+                    gameSession.switchCurrentPlayer();
+                    if(gameSession.checkIfGameFinished()){
+
+                    }else{
+                        frame.showScreen("LOBBY");
+                        nextPlayer();
+                    }
+                }
                 header.refresh();
             });
             timer.setRepeats(false);
@@ -531,6 +539,40 @@ public class RoulettePanel extends JPanel{
         dialog.setLocationRelativeTo(this);
         dialog.getRootPane().setDefaultButton(continueButton);
         dialog.setVisible(true);
+    }
+
+    private void nextPlayer(){
+        JDialog next = new JDialog(SwingUtilities.getWindowAncestor(this), "Next Player", Dialog.ModalityType.APPLICATION_MODAL);
+        next.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+
+        JPanel content = new JPanel(new BorderLayout(0,16));
+        content.setBackground(CasinoColors.DEEP_BURGUNDY);
+        content.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(CasinoColors.GOLDEN_YELLOW, 3), BorderFactory.createEmptyBorder(20,24,20,24)));
+        
+        JLabel title = new JLabel("Next Player", SwingConstants.CENTER);
+        title.setFont(new Font(Font.MONOSPACED, Font.BOLD, 28));
+        title.setForeground(CasinoColors.GOLDEN_YELLOW);
+
+        JButton close = new JButton("Close");
+        close.setBackground(CasinoColors.RASPBERRY);
+        close.setForeground(CasinoColors.PALE_CREAM);
+        close.setFont(new Font(Font.MONOSPACED, Font.BOLD, 16));
+        close.addActionListener(e -> next.dispose());
+
+
+        content.add(title, BorderLayout.CENTER);
+        content.add(close, BorderLayout.SOUTH);
+
+        next.add(content);
+
+        next.setContentPane(content);
+        next.setSize(480,280);
+        next.setResizable(false);
+        next.setLocationRelativeTo(this);
+        next.getRootPane().setDefaultButton(close);
+        next.setVisible(true);
+
+
     }
     
 }

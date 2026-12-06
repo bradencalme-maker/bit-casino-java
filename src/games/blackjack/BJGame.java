@@ -13,13 +13,15 @@ public class BJGame{
     public int[] startRound(DeckOfCards cards){
         int[] userDealerCardValue = new int[2];
         dealer.refreshDealerHand(getTwoCards(cards));
-        userHand = getTwoCards(cards);
-        
+        String[][] twoCards = getTwoCards(cards);
+        for(int i = 0; i < 4; i++){
+            this.userHand[0][i] = twoCards[0][i];
+            this.userHand[1][i] = twoCards[1][i];
+        }
+
         userDealerCardValue[0] = getCardValue(this.userHand[0]) + getCardValue(this.userHand[1]);
-        userDealerCardValue[1] = getCardValue(dealer.getDealersHand()[0]) + getCardValue(dealer.getDealersHand()[0]);
-        //Value will be over 100 if atleast one value is an ace
+        userDealerCardValue[1] = getCardValue(dealer.getDealersHand()[0]);  
         return userDealerCardValue;
-        
     }
 
     public int userHit(DeckOfCards cards){
@@ -52,41 +54,44 @@ public class BJGame{
     }
 
     public String[][] getUserHand(){
-        return this.userHand;
+        int count = 0;                                                           
+        while(count < this.userHand.length && this.userHand[count][0] != null){  
+            count++;
+        }
+        return Arrays.copyOf(this.userHand, count);                              
     }
 
     public String[][] getDealerHand(){
         return this.dealer.getDealersHand();
     }
 
-    public void addUserHand(String[] newCard){
+    private void addUserHand(String[] newCard){
         int idx = 0;
         while (this.userHand[idx][0] != null){
-            if(this.userHand[idx][0] == null){
-                for(int i = 0; i < 4; i++){
-                    this.userHand[idx][i] = newCard[i];
-                }
-            }else{
-                idx++;
-            }
+            idx++;
+        }
+        for(int i = 0; i < 4; i++){           
+            this.userHand[idx][i] = newCard[i];
         }
     }
 
     private int getCardValueScore(){
         int score = 0;
         for(int i = 0; i < 10; i++){
-            if(this.userHand[i][3] != null){
-                try{
-                    score += Integer.parseInt(userHand[i][3]);
-                }catch(NumberFormatException e){
-                    score += 100;
+            if(this.userHand[i][1] != null){            
+                if(this.userHand[i][3] != null){
+                    score += Integer.parseInt(this.userHand[i][3]);
+                }else{
+                    score += 100;                           
                 }
             }
         }
         return score;
     }
-
     
+    public int getDealerScore(){   
+        return dealer.getCardValueScore();
+    }
     
 
     

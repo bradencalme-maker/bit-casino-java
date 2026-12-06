@@ -6,6 +6,7 @@
   "configurations": [
     {
       "type": "java",
+<<<<<<< HEAD
       "name": "BJPanel",
       "request": "launch",
       "mainClass": "games.blackjack.BJPanel",
@@ -18,6 +19,12 @@
       "mainClass": "games.blackjack.DeckOfCards",
       "projectName": "KingsOfCPSC224_293acb77"
     },
+=======
+      "name": "CasinoFrame",
+      "request": "launch",
+      "mainClass": "menu.CasinoFrame"
+      },
+>>>>>>> 303a75356c68e97b5bdd8cb7947202b2553d0a5f
     {
       "type": "java",
       "name": "PlinkoPreview",

@@ -14,16 +14,13 @@ public class Dealer{
         
     }
 
-    public void addDealerHand(String[] newCard){
+   public void addDealerHand(String[] newCard){
         int idx = 0;
         while (this.hand[idx][0] != null){
-            if(this.hand[idx][0] == null){
-                for(int i = 0; i < 4; i++){
-                    this.hand[idx][i] = newCard[i];
-                }
-            }else{
-                idx++;
-            }
+            idx++;
+        }
+        for(int i = 0; i < 4; i++){            
+            this.hand[idx][i] = newCard[i];
         }
     }
 
@@ -56,14 +53,14 @@ public class Dealer{
 
     }
 
-     private int getCardValueScore(){
+     public int getCardValueScore(){
         int score = 0;
         for(int i = 0; i < 10; i++){
-            if(this.hand[i][3] != null){
-                try{
+            if(this.hand[i][1] != null){      
+                if(this.hand[i][3] != null){
                     score += Integer.parseInt(this.hand[i][3]);
-                }catch(NumberFormatException e){
-                    score += 100;
+                }else{
+                    score += 100;                         
                 }
             }
         }

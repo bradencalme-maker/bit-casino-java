@@ -6,7 +6,23 @@ import player.CreditAndTokenManager;
 import player.GameSession;
 import player.Player;
 
-
+/**
+ * Manages the slots game logic, reel configurations, and payouts.
+ *
+ * Win probability and payout breakdown:
+ * - LOSS:         50% chance, 0x payout
+ * - SMALL_WIN:    25% chance, 0.5x payout
+ * - MODERATE_WIN: 15% chance, 2x payout
+ * - JACKPOT:      10% chance, 5x payout
+ *
+ * Expected return:
+ * E(X) = (0.50 * 0) + (0.25 * 0.5)
+ *      + (0.15 * 2) + (0.10 * 5)
+ *      = 0.925
+ *
+ * Return to player (RTP): 92.5%
+ * House edge: 7.5%
+ */
 public class SlotsGame {
     
     private String[] reels = {"CHERRY", "BELL", "LEMON"};
