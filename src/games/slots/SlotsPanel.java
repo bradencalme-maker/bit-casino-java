@@ -1,28 +1,28 @@
 package games.slots;
 
 import java.awt.BorderLayout;
-import javax.swing.JPanel;
-import menu.CasinoFrame;
-import menu.GameHeaderPanel;
-import menu.GameNavigationPanel;
-import player.GameSession;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Image;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JTextField;
-import javax.swing.JLabel;
-import javax.swing.BorderFactory;
-import javax.swing.event.DocumentListener;
-import javax.swing.event.DocumentEvent;
-import java.awt.Font;
-import menu.CasinoColors;
-import player.Player;
-import player.CreditAndTokenManager;
 import java.awt.event.HierarchyEvent;
 import java.util.HashMap;
 import java.util.Random;
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.Timer;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import menu.CasinoColors;
+import menu.CasinoFrame;
+import menu.GameHeaderPanel;
+import menu.GameNavigationPanel;
+import player.CreditAndTokenManager;
+import player.GameSession;
+import player.Player;
 
 public class SlotsPanel extends JPanel {
 
@@ -202,6 +202,10 @@ public class SlotsPanel extends JPanel {
         betField.setEnabled(true);
         setNavigationEnabled(true);
         updateSpinButton();
+
+        System.out.println("Player: " + gameSession.getCurrentPlayer().getName());
+        System.out.println("Credits: " + gameSession.getCurrentPlayer().getCredits());
+        System.out.println("Tokens: " + gameSession.getCurrentPlayer().getPlayTokens());
 
         checkPlayerFinished();
     }

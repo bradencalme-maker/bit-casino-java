@@ -36,10 +36,12 @@ public class GameSession {
 
     /** Checks whether the current player has finished. */
     public boolean isPlayerFinished() {
-        if (this.currPlayer.getPlayTokens() == 0 || this.currPlayer.getCredits() == 0 || this.currPlayer.getPlayerQuitStatus() == true) {
-            return true;
-        }
-        return false;
+        // if (this.currPlayer.getPlayTokens() == 0 || this.currPlayer.getCredits() == 0 || this.currPlayer.getPlayerQuitStatus() == true) {
+        //     return true;
+        // }
+        // return false;
+        return this.currPlayer.getPlayTokens() == 0 || this.currPlayer.getPlayerQuitStatus();
+        
     }
 
     /** Switches to the next player when the current player finishes.
