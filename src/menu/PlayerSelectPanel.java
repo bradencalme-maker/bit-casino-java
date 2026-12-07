@@ -12,8 +12,7 @@ import javax.swing.JTextField;
 import java.util.ArrayList;
 import player.GameSession;
 import player.Player;
-
-
+import java.awt.Font;
 
 public class PlayerSelectPanel extends JPanel {
     private ArrayList<String> playersName = new ArrayList<>();

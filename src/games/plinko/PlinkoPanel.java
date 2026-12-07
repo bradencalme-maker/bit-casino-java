@@ -136,9 +136,16 @@ public class PlinkoPanel extends JPanel {
 
         header.refresh();
 
-        messageLabel.setText(
-            "Ball landed in " + slotMultipliers[slotIndex]
-            + "! Won " + winnings + " credits."
+        // messageLabel.setText(
+        //     "Ball landed in " + slotMultipliers[slotIndex]
+        //     + "! Won " + winnings + " credits."
+        // );
+
+        ballsLabel.setText(
+            "<html><div style='text-align: center; width: 145px;'>"
+            + "Ball landed in " + multiplier
+            + "<br>Won " + winnings + " credits!"
+            + "</div></html>"
         );
     }
 
@@ -321,9 +328,22 @@ public class PlinkoPanel extends JPanel {
                 for (int i = 0; i < 4; i++) {
                     ball.update(0.25);
 
+                    //
                     if (checkCollisions(ball)) {
                         awardWinnings(ball);
                         iterator.remove();
+
+                        Player player = gameSession.getCurrentPlayer();
+
+                        if (balls.isEmpty() && player.getPlayTokens() <= 0) {
+                            ballsRemaining = 0;
+
+                            gameSession.quitCurrentPlayer();
+                            gameSession.switchCurrentPlayer();
+
+                            frame.showScreen("LOBBY");
+                        }
+
                         break;
                     }
                 }
@@ -346,8 +366,7 @@ public class PlinkoPanel extends JPanel {
         for (int i = 0; i < multipliers.length; i++) {
 
             int x = startX + i * totalWidth / 7;
-            int slotWidth = (i + 1) * totalWidth / 7
-                    - i * totalWidth / 7;
+            int slotWidth = (i + 1) * totalWidth / 7 - i * totalWidth / 7;
 
             g.setColor(slotColors[i]);
             g.fillRect(x, slotY, slotWidth, slotHeight);
