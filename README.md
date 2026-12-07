@@ -1,37 +1,34 @@
-# Bit Casino
+Bit Casino
+Bit Casino is a pixel-art casino built with Java Swing for Gonzaga University's CPSC 224 course. Set up a session for up to four players, then head to the lobby to play blackjack, roulette, slots, or Plinko with virtual credits. All four games share the same player session.
+Games
+Game	At the table
+Blackjack	Play a hand against the dealer and try to get closer to 21 without going over.
+Roulette	Place chips on the betting layout and spin the wheel.
+Slots	Spin the reels and see which symbols line up.
+Plinko	Drop a ball and watch it bounce through the peg board.
 
-Bit Casino is a Java Swing desktop prototype built by a team for Gonzaga University's CPSC 224 course. It brings together a player setup screen, shared player and session classes, and casino-themed minigame prototypes that use virtual credits and tokens.
 
-## What you can try
+Run locally
+Use JDK 17 or newer. Clone the repository and open its root folder:
+git clone https://github.com/bradencalme-maker/bit-casino-java.git
+cd bit-casino-java
+In VS Code: With Java support installed, open [CasinoFrame.java](src/menu/CasinoFrame.java) and select Run above its main method. This starts the full casino at the splash screen.
 
-| Component | Current state |
-| --- | --- |
-| [Main window](src/menu/) | Splash screen and player-name entry for up to four players. The lobby is still in development. |
-| [Plinko](src/games/plinko/) | Standalone Swing demo with a peg board and animated ball movement. |
-| [Roulette](src/games/roulette/) | Standalone Swing panel preview with separate betting and game classes. |
-| [Slots](src/games/slots/) | Game logic, artwork, and JUnit test source. |
-
-## Run locally
-
-Use JDK 17 or newer and run these PowerShell commands from the repository root. The compile step skips JUnit test files, which require a separate dependency.
-
-```powershell
-$sources = Get-ChildItem -Path src -Recurse -Filter *.java -File |
-    Where-Object { $_.Name -notlike '*Test.java' } |
+From a terminal: Use the commands for your platform. Keep the repository root as your working directory so the games can find their artwork.
+Windows PowerShell
+New-Item -ItemType Directory -Force out | Out-Null
+$sources = Get-ChildItem src -Recurse -File -Filter '*.java' |
     Select-Object -ExpandProperty FullName
-javac -d out $sources
-java -cp "out;src" menu.CasinoFrame
-```
-
-To launch the standalone demos after compiling:
-
-```powershell
-java -cp "out;src" Main
-java -cp "out;src" games.roulette.RoulettePreview
-```
-
-The classpath includes `src` so the roulette preview can load its artwork. On macOS or Linux, use `out:src` as the runtime classpath.
-
-## Team credits
-
-This project was a product of the CPSC 224 team. See the [commit history](https://github.com/bradencalme-maker/KingsOfCPSC224/commits/main/) for contributions across the team.
+javac -cp "lib/*" -d out $sources
+java -cp "out;src;lib/*" menu.CasinoFrame
+macOS or Linux
+mkdir -p out
+find src -name '*.java' -print0 | xargs -0 javac -cp 'lib/*' -d out
+java -cp 'out:src:lib/*' menu.CasinoFrame
+The compile command includes the bundled JUnit library. The runtime classpath includes both the compiled classes in out and the resources in src.
+How the project fits together
+- [CasinoFrame](src/menu/CasinoFrame.java) is the entry point. It uses a Swing CardLayout to switch between the splash screen, player setup, lobby, and game panels in one window.
+- [GameSession](src/player/GameSession.java) holds the session passed to the lobby and all four game panels.
+- Game implementations are organized by game. Menu components handle player selection, the lobby, and shared navigation.
+Team
+Built by the Gonzaga CPSC 224 project team. See the contribution history for individual contributions.
