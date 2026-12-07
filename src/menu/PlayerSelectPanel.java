@@ -20,9 +20,21 @@ public class PlayerSelectPanel extends JPanel {
     public PlayerSelectPanel(CasinoFrame frame) {
         super(new GridLayout(6, 1, 0, 12));
         setBorder(BorderFactory.createEmptyBorder(30, 60, 30, 60));
+        setBackground(CasinoColors.DEEP_BURGUNDY);
 
         JLabel gameMessage = new JLabel("Enter Player Names!", JLabel.CENTER);
         JButton startGame = new JButton("Confirm Players");
+
+        startGame.setBackground(CasinoColors.GOLDEN_YELLOW);
+        startGame.setForeground(CasinoColors.DEEP_BURGUNDY);
+        startGame.setFont(new Font("Arial", Font.BOLD, 18));
+        startGame.setFocusPainted(false);
+        startGame.setBorder(BorderFactory.createLineBorder(CasinoColors.HOT_MAGENTA, 2));
+        startGame.setOpaque(true);
+        startGame.setContentAreaFilled(true);
+
+        gameMessage.setForeground(CasinoColors.GOLDEN_YELLOW);
+        gameMessage.setFont(new Font("Arial", Font.BOLD, 24));
         startGame.setVisible(false);
         JTextField playerOne = new JTextField(){
             @Override
@@ -159,6 +171,19 @@ public class PlayerSelectPanel extends JPanel {
             }
         });
 
+        JTextField[] playerFields = {
+            playerOne, playerTwo, playerThree, playerFour
+        };
+
+        for (JTextField field : playerFields) {
+            field.setBackground(CasinoColors.DARK_PLUM);
+            field.setForeground(CasinoColors.PALE_CREAM);
+            field.setCaretColor(CasinoColors.GOLDEN_YELLOW);
+            field.setFont(new Font("Arial", Font.BOLD, 18));
+            field.setBorder(BorderFactory.createLineBorder(
+                CasinoColors.HOT_MAGENTA, 2
+            ));
+        }
 
         startGame.addActionListener(event -> {
             ArrayList<Player> players = new ArrayList<>();
