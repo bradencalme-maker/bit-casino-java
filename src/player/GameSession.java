@@ -47,22 +47,33 @@ public class GameSession {
      * Also will check and return if the game is finished.
      */
     public boolean switchCurrentPlayer() {
-        if (gameFinished == true) {
+        if (gameFinished) {
             return false;
         }
+
+        if (!isPlayerFinished()) {
+            return false;
+        }
+
         if (isPlayerFinished() && this.currPlayerIndex != this.playerLst.size() - 1) {
             this.currPlayerIndex += 1;
             this.currPlayer = playerLst.get(this.currPlayerIndex);
             return true;
         }
+
         if (isPlayerFinished() && this.currPlayerIndex == this.playerLst.size() - 1) {
             gameFinished = true;
         }
+
         return false;
     }
 
     /** Returns whether the entire game has finished. */
     public boolean checkIfGameFinished() {
         return this.gameFinished;
+    }
+
+    public ArrayList<Player> getPlayers() {
+        return playerLst;
     }
 }

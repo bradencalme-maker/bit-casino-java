@@ -21,6 +21,7 @@ public class CasinoFrame extends JFrame {
     private JPanel roulettePanel;
     private GameSession gameSession;
     private JPanel plinkoPanel;
+    private GameWinPanel gameWinPanel;
 
     public CasinoFrame() {
         this.setTitle("Bit Casino");
@@ -53,20 +54,34 @@ public class CasinoFrame extends JFrame {
     // Each panel needs to be refered to using screenName passed in during 
     // mainPanel.add(panelVar, screenName)
     public void showScreen(String screenName) {
+        if (screenName.equals("LOBBY") && gameSession != null) {
+            if (gameSession.isPlayerFinished()) {
+                gameSession.switchCurrentPlayer();
+            }
+
+            if (gameSession.checkIfGameFinished()) {
+                screenName = "GAME_WIN";
+            }
+        }
+
+        if (screenName.equals("GAME_WIN")) {
+            gameWinPanel.refreshLeaderboard();
+        }
+
         cardLayout.show(mainPanel, screenName);
     }
 
-    public void intilaizeGames(GameSession gameSession){
+    public void initializeGames(GameSession gameSession){
         this.gameSession = gameSession;
         mainPanel.add(new LobbyPanel(this, gameSession), "LOBBY");
         mainPanel.add(new RoulettePanel(this, gameSession), "ROULETTE");
         mainPanel.add(new SlotsPanel(this, gameSession), "SLOTS");
         mainPanel.add(new PlinkoPanel(this, gameSession), "PLINKO");
         mainPanel.add(new BJPanel(this, gameSession), "BLACKJACK"); 
-
+        gameWinPanel = new GameWinPanel(this, gameSession);
+        mainPanel.add(gameWinPanel, "GAME_WIN");
     }
     public static void main(String[] args) {
         CasinoFrame casino = new CasinoFrame();
-
     }
 }

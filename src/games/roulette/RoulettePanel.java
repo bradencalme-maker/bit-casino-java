@@ -53,7 +53,7 @@ public class RoulettePanel extends JPanel{
         setLayout(new BorderLayout());
 
         header = new GameHeaderPanel("ROULETTE", gameSession);
-        navigation = new GameNavigationPanel(frame);
+        navigation = new GameNavigationPanel(frame, gameSession);
 
         JPanel gamePanel = new JPanel(new GridLayout(1,2,10,0));
         JPanel spinnerPanel = new JPanel();

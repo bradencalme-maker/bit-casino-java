@@ -156,7 +156,7 @@ public class PlinkoPanel extends JPanel {
         setLayout(new BorderLayout());
 
         header = new GameHeaderPanel("PLINKO", gameSession);
-        navigation = new GameNavigationPanel(frame);
+        navigation = new GameNavigationPanel(frame, gameSession);
 
         add(header, BorderLayout.NORTH);
         add(navigation, BorderLayout.WEST);
