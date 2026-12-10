@@ -379,7 +379,7 @@ public class RoulettePanel extends JPanel{
                 totalRouletteBet.setBet(0);
                 usedSquares.clear();
                 //checks to see if player needs to switch
-                if (gameSession.isPlayerFinished()){
+                if (gameSession.isPlayerFinished() || gameSession.getCurrentPlayer().getCredits() == 0){
                     gameSession.switchCurrentPlayer();
                     if(gameSession.checkIfGameFinished()){
 
