@@ -227,7 +227,7 @@ public class SlotsPanel extends JPanel {
             if (gameSession.checkIfGameFinished()) {
                 frame.showScreen("RESULTS");
             } else {
-                frame.showScreen("LOBBY");
+                frame.showScreen("GAME_WIN");
             }
         }
     }
