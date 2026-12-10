@@ -31,13 +31,25 @@ import java.awt.event.ActionListener;
 
 public class RoulettePanel extends JPanel{
 
+    //creates the header for the panel
     private GameHeaderPanel header;
+
+    //creates the navigation panel on the left side of the screen
     private GameNavigationPanel navigation;
+    
+    //creates the basic roulette game functions
     private RouletteGame rouletteGame = new RouletteGame();
+
+    // current bet value
     private int selectedChip = 1;
+
+    // holds the totall amount of all chips bet
     private RouletteBet totalRouletteBet = new RouletteBet();
+
+    //holds all bets as seprate objects
     private ArrayList<RouletteBet> bets = new ArrayList<>();
 
+    //set background image
     private final Image background = new ImageIcon(
         RoulettePanel.class.getResource("/games/roulette/images/rouletteback.png")
     ).getImage();
@@ -49,29 +61,41 @@ public class RoulettePanel extends JPanel{
         g.drawImage(background, 0, 0, getWidth(), getHeight(), this);
     }
 
+    //creates panel that contains the roulette game and passes in player details
     public RoulettePanel(CasinoFrame frame, GameSession gameSession){
         setLayout(new BorderLayout());
 
+        //assigns values to objects
         header = new GameHeaderPanel("ROULETTE", gameSession);
         navigation = new GameNavigationPanel(frame);
 
+        // divides up roulette screen into 2 sections
         JPanel gamePanel = new JPanel(new GridLayout(1,2,10,0));
+
+        //creates the spiner icon for the left side of the panel
         JPanel spinnerPanel = new JPanel();
         ImageIcon spinnerOriginal = new ImageIcon(getClass().getResource("/games/roulette/images/spinner.png"));
         Image spinnerScaled = spinnerOriginal.getImage().getScaledInstance(400,400, Image.SCALE_REPLICATE);
         ImageIcon spinnerNew = new ImageIcon(spinnerScaled);
         JLabel spinner = new JLabel(spinnerNew);
         spinnerPanel.add(spinner);
+
+        //creates the panel for the betting table
         JPanel tablePanel = new JPanel(new GridBagLayout());
 
+        //creates padding for the table to be centered in the right side panel
         tablePanel.setBorder(BorderFactory.createEmptyBorder(100, 0, 100, 50));
+
+        //addes both of those panels to the center screen
         gamePanel.add(spinnerPanel);
         gamePanel.add(tablePanel);
 
+        //creates the table squares sizing guide
         GridBagConstraints constraints = new GridBagConstraints();
         constraints.fill = GridBagConstraints.BOTH;
         constraints.weighty = 1.0;
 
+        //creates the table size for the two green boxes 
         JPanel topOfTableLeft = new JPanel(new GridLayout(2,1,0,0));
         constraints.gridx = 0;
         constraints.gridy = 0;
@@ -79,8 +103,10 @@ public class RoulettePanel extends JPanel{
         constraints.weighty = 1;
         tablePanel.add(topOfTableLeft, constraints);
 
+        //creates the table size for the number boxes
         JPanel topOfTableRight = new JPanel(new GridLayout(3,13,0,0){
             @Override
+            //removes the little gap between the green boxes and the number squares
             public void layoutContainer(java.awt.Container parent) {
                 synchronized (parent.getTreeLock()) {
                     java.awt.Insets insets = parent.getInsets();
@@ -113,17 +139,17 @@ public class RoulettePanel extends JPanel{
         tablePanel.add(topOfTableRight, constraints);
 
         
-
+        //creates a button for the green double zero box and assigns the button the value of 0 and makes the borders and button invisible
         JButton doubleZero = new JButton("00");
         doubleZero.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         doubleZero.setBorderPainted(false);
         doubleZero.setContentAreaFilled(false);
         doubleZero.setForeground(new Color(0,0,0,0));
-        doubleZero.putClientProperty("squareValue","0");
+        doubleZero.putClientProperty("squareValue","00");
         doubleZero.setFocusPainted(false);
         topOfTableLeft.add(doubleZero);
         
-
+        //creates a button for the green  zero box and assigns the button the value of 0 and makes the borders and button invisible
         JButton zero = new JButton("0");
         zero.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         zero.setBorderPainted(false);
@@ -138,8 +164,12 @@ public class RoulettePanel extends JPanel{
         constraints.weightx = 1;
         constraints.gridy = 0;
 
+        //stores the number squares in an array
         JButton[] squares = new JButton[36];
+        //stores the 1st 2nd 3rd buttons in this area
         JButton[] endOfTable = new JButton[3];
+
+        //creates the buttons that are stored in the above two array and makes them invisible
         int count = 0;
         String name = "";
         String ist[] = {"rd","nd","st"};
@@ -169,6 +199,7 @@ public class RoulettePanel extends JPanel{
             topOfTableRight.add(label);
         }
         
+        //creates the panel for the rest of the squares and resets the sizing
         JPanel bottomTopOfTable = new JPanel(new GridLayout(1,3,0,0));
         GridBagConstraints rangePosition = new GridBagConstraints();
         rangePosition.gridx = 1;
@@ -179,8 +210,10 @@ public class RoulettePanel extends JPanel{
         rangePosition.fill = GridBagConstraints.BOTH;
         tablePanel.add(bottomTopOfTable, rangePosition);
 
+        //creates the array to hold the range buttons
         JButton[] ranges = new JButton[9];
         String[] bettingRanges = {"1-12","13-24","25-36"};
+        //assigns the range buttons into approptiate squares
         for(int i = 0; i <3; i++){
             JButton label = new JButton(bettingRanges[i]);
             label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
@@ -193,7 +226,7 @@ public class RoulettePanel extends JPanel{
             bottomTopOfTable.add(label);
         }
         
-
+        //creates the final part of the betting tabel
         JPanel bottomBottomOfTable = new JPanel(new GridLayout(1,6,0,0));
         GridBagConstraints outsidePosition = new GridBagConstraints();
         outsidePosition.gridx = 1;
@@ -206,7 +239,7 @@ public class RoulettePanel extends JPanel{
 
 
         String[] outsideBets = {"1-18","EVEN","","","ODD","19-36"};
-
+        //creates final buttons and still sets it to invisible 
         for(int i=0; i <2;i++){
             JButton label = new JButton(outsideBets[i]);
             label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
@@ -219,6 +252,7 @@ public class RoulettePanel extends JPanel{
             bottomBottomOfTable.add(label);
         }
 
+        //creates red button makes it invisible still assigns value
         JButton red = new JButton("RED");
         red.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         red.setBorderPainted(false);
@@ -229,6 +263,7 @@ public class RoulettePanel extends JPanel{
         red.setFocusPainted(false);
         bottomBottomOfTable.add(red);
 
+        //creates the black button makes it invisible and assigns value
         JButton black = new JButton("BLACK");
         black.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         black.setBorderPainted(false);
@@ -239,6 +274,7 @@ public class RoulettePanel extends JPanel{
         black.setFocusPainted(false);
         bottomBottomOfTable.add(black);
 
+        //finishes the final buttons and assigning their values
         for(int i=4; i <6;i++){
             JButton label = new JButton(outsideBets[i]);
             label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
@@ -251,10 +287,11 @@ public class RoulettePanel extends JPanel{
             bottomBottomOfTable.add(label);
         }
 
-
+        //creates the south side part of the screen controls chip selection
         JPanel chipSelection = new JPanel(new GridLayout(1,7,0,0));
         chipSelection.setPreferredSize(new Dimension(100,150));
 
+        //creates the spin button and adds teh appropriate colors
         JButton spin = new JButton("Spin");
         spin.setFont(new Font("Monospaced", Font.BOLD, 36));
         spin.setForeground(CasinoColors.GOLDEN_YELLOW);
@@ -263,14 +300,17 @@ public class RoulettePanel extends JPanel{
         spin.setFocusPainted(false);
         chipSelection.add(spin);
 
+        //splits the second column of the chip selection panel
         JPanel resetAndBet = new JPanel(new BorderLayout());
         resetAndBet.setOpaque(false);
 
+        //creates the label that displays total value of bets
         JLabel betAmount = new JLabel("$____", JLabel.CENTER);
         betAmount.setFont(new Font("Monospaced", Font.BOLD, 18));
         betAmount.setForeground(CasinoColors.GOLDEN_YELLOW);
         resetAndBet.add(betAmount, BorderLayout.CENTER);
 
+        //creates a button that says reset and colors it
         JButton reset = new JButton("RESET");
         reset.setFont(new Font("Monospaced", Font.BOLD, 36));
         reset.setFocusPainted(false);
@@ -281,6 +321,7 @@ public class RoulettePanel extends JPanel{
 
         chipSelection.add(resetAndBet);
         
+        //aads chip buttons and images
         JToggleButton[] chips = new JToggleButton[5];
         String[] chipsValue = {"1","10","100","250","500"};
         String[] imageLocation = {"/games/roulette/images/chip1.png", "/games/roulette/images/chip10.png", "/games/roulette/images/chip100.png","/games/roulette/images/chip250.png","/games/roulette/images/chip500.png"};
@@ -294,12 +335,13 @@ public class RoulettePanel extends JPanel{
             chipSelection.add(chip);
         }
 
-
+        //assigns panels to the appropriate positions
         add(gamePanel, BorderLayout.CENTER);
         add(chipSelection, BorderLayout.SOUTH);
         add(header, BorderLayout.NORTH);
         add(navigation, BorderLayout.WEST);
 
+        //sets background of all panels to invisible 
         gamePanel.setOpaque(false);
         spinnerPanel.setOpaque(false);
         tablePanel.setOpaque(false);
@@ -309,17 +351,21 @@ public class RoulettePanel extends JPanel{
         bottomBottomOfTable.setOpaque(false);
         chipSelection.setOpaque(false);
 
-
+        //creates a list of "JButtons" that have a value bet on
         ArrayList<JButton> usedSquares = new ArrayList<>();
         spin.addActionListener(e->{
+            //creates new icon for the gif of the spinning wheel
             ImageIcon spinIconOriginal = new ImageIcon(getClass().getResource("/games/roulette/images/rouletteWheel.gif"));
             Image scaled = spinIconOriginal.getImage().getScaledInstance(400,400,Image.SCALE_REPLICATE);
             spinner.setIcon(new ImageIcon(scaled));
             spin.setEnabled(false);
+            //creates a timer that basically delays the code from switching the image back to the stagnent wheel
             Timer timer = new Timer(3000, event ->{
                 spinner.setIcon(spinnerNew);
+                //generates a new random number
                 rouletteGame.spin();
                 calculateWin();
+                //creates pop up box
                 showSpinResult("The wheel landed on " + rouletteGame.getNumber() + "! You won $" + totalRouletteBet.getWinAmount());
                 spin.setEnabled(true);
                 gameSession.getCurrentPlayer().setCredits(gameSession.getCurrentPlayer().getCredits() + totalRouletteBet.getWinAmount());
@@ -332,6 +378,7 @@ public class RoulettePanel extends JPanel{
                 }
                 totalRouletteBet.setBet(0);
                 usedSquares.clear();
+                //checks to see if player needs to switch
                 if (gameSession.isPlayerFinished()){
                     gameSession.switchCurrentPlayer();
                     if(gameSession.checkIfGameFinished()){
@@ -348,6 +395,7 @@ public class RoulettePanel extends JPanel{
             
         });
 
+        //clears the bet table of all icons and resets bets to zero
         reset.addActionListener(e -> {
             gameSession.getCurrentPlayer().setCredits(gameSession.getCurrentPlayer().getCredits() + totalRouletteBet.getBet());
             totalRouletteBet.setBet(0);
@@ -360,12 +408,14 @@ public class RoulettePanel extends JPanel{
             header.refresh();
         });
 
+        //creates a button group so that only button can be selected at a time
         ButtonGroup chipGroup = new ButtonGroup();
         ActionListener selectChip = event -> {
             JToggleButton clicked = (JToggleButton) event.getSource();
             selectedChip = Integer.parseInt(clicked.getActionCommand());
         };
-
+        
+        //assigns each button its bet value
         for (int i = 0; i < chips.length; i++){
             chips[i].setActionCommand(chipsValue[i]);
             chips[i].addActionListener(selectChip);
@@ -374,14 +424,19 @@ public class RoulettePanel extends JPanel{
         chips[0].setSelected(true);
         
         ActionListener selectSquare = event -> {
+            //finds the button that was clicked
             JButton clicked = (JButton) event.getSource();
             usedSquares.add(clicked);
+            //if player has enough money it places bet
             if(gameSession.getCurrentPlayer().getCredits() >= selectedChip){
                 ImageIcon placedChip = new ImageIcon(getClass().getResource(imageLocation[0]));
                 Image placedChipScaled;
+                //locks in the size
                 clicked.setPreferredSize(clicked.getPreferredSize());
                 clicked.setText("");
+                //creates bet with correct value
                 RouletteBet bet = new RouletteBet();
+                //sets icon and updates player credits
                 switch(selectedChip){
                     case 1:
                         placedChip = new ImageIcon(getClass().getResource(imageLocation[0]));
@@ -414,6 +469,7 @@ public class RoulettePanel extends JPanel{
                         bet.setBet(500);
                         break;
                 }
+                        //sets the bet type
                         if(clicked.getClientProperty("squareValue").equals("RED")){
                             bet.setRed(true);
                         }else if(clicked.getClientProperty("squareValue").equals("BLACK")){
@@ -447,13 +503,14 @@ public class RoulettePanel extends JPanel{
                         }
                         bets.add(bet);
 
+                        //size the chip and places it on the square and updates bet amount
                         placedChipScaled = placedChip.getImage().getScaledInstance(30,30,Image.SCALE_REPLICATE);
                         clicked.setIcon(new ImageIcon(placedChipScaled));
                         betAmount.setText("$"+ totalRouletteBet.getBet());
                         header.refresh();
             }
         };
-        
+        //adds action listenrs to entire tables buttons
         for(int i= 0; i< squares.length; i++){
             squares[i].addActionListener(selectSquare);
         }
@@ -467,6 +524,7 @@ public class RoulettePanel extends JPanel{
         }
     }
 
+    //sets number to waht was spun and calculates if it was a win for each bet made
     private void calculateWin(){
         int number = -1;
         if(rouletteGame.getNumber().equals("00")){
@@ -506,7 +564,7 @@ public class RoulettePanel extends JPanel{
         }
     }
     
-
+    //creats the dialog box that displays win results
     private void showSpinResult(String resultText){
         JDialog dialog = new JDialog(SwingUtilities.getWindowAncestor(this), "Spin Result", Dialog.ModalityType.APPLICATION_MODAL);
         dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
@@ -541,6 +599,7 @@ public class RoulettePanel extends JPanel{
         dialog.setVisible(true);
     }
 
+    //creates dialog box that displays next player
     private void nextPlayer(){
         JDialog next = new JDialog(SwingUtilities.getWindowAncestor(this), "Next Player", Dialog.ModalityType.APPLICATION_MODAL);
         next.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
