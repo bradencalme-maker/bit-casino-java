@@ -1,37 +1,63 @@
 # Bit Casino
 
-Bit Casino is a Java Swing desktop prototype built by a team for Gonzaga University's CPSC 224 course. It brings together a player setup screen, shared player and session classes, and casino-themed minigame prototypes that use virtual credits and tokens.
+Bit Casino is a pixel-art casino built with Java Swing for Gonzaga University's CPSC 224 course. Set up a session for up to four players, then choose blackjack, roulette, slots, or Plinko from the lobby. All four games use virtual credits and share the same player session.
 
-## What you can try
+## Games
 
-| Component | Current state |
+| Game | How to play |
 | --- | --- |
-| [Main window](src/menu/) | Splash screen and player-name entry for up to four players. The lobby is still in development. |
-| [Plinko](src/games/plinko/) | Standalone Swing demo with a peg board and animated ball movement. |
-| [Roulette](src/games/roulette/) | Standalone Swing panel preview with separate betting and game classes. |
-| [Slots](src/games/slots/) | Game logic, artwork, and JUnit test source. |
+| [Blackjack](src/games/blackjack) | Try to get closer to 21 than the dealer without going over. |
+| [Roulette](src/games/roulette) | Place chips on the betting layout and spin the wheel. |
+| [Slots](src/games/slots) | Spin the reels and see which symbols line up. |
+| [Plinko](src/games/plinko) | Drop a ball and watch it bounce through the peg board. |
 
 ## Run locally
 
-Use JDK 17 or newer and run these PowerShell commands from the repository root. The compile step skips JUnit test files, which require a separate dependency.
+Install JDK 17 or newer, then clone the repository:
+
+```sh
+git clone https://github.com/bradencalme-maker/bit-casino-java.git
+cd bit-casino-java
+```
+
+### VS Code
+
+Open the repository folder in VS Code with Java support installed. Open [CasinoFrame.java](src/menu/CasinoFrame.java) and select **Run** above its `main` method. The game opens at the splash screen.
+
+### Windows PowerShell
+
+From the repository root, run:
 
 ```powershell
-$sources = Get-ChildItem -Path src -Recurse -Filter *.java -File |
-    Where-Object { $_.Name -notlike '*Test.java' } |
+New-Item -ItemType Directory -Force out | Out-Null
+$sources = Get-ChildItem src -Recurse -File -Filter '*.java' |
     Select-Object -ExpandProperty FullName
-javac -d out $sources
-java -cp "out;src" menu.CasinoFrame
+javac -cp "lib/*" -d out $sources
+java -cp "out;src;lib/*" menu.CasinoFrame
 ```
 
-To launch the standalone demos after compiling:
+### macOS or Linux
 
-```powershell
-java -cp "out;src" Main
-java -cp "out;src" games.roulette.RoulettePreview
+From the repository root, run:
+
+```sh
+mkdir -p out
+find src -name '*.java' -print0 | xargs -0 javac -cp 'lib/*' -d out
+java -cp 'out:src:lib/*' menu.CasinoFrame
 ```
 
-The classpath includes `src` so the roulette preview can load its artwork. On macOS or Linux, use `out:src` as the runtime classpath.
+The compile command includes the bundled JUnit library in `lib`. The runtime classpath includes `out` for compiled classes and `src` for game resources.
 
-## Team credits
+## Project structure
 
-This project was a product of the CPSC 224 team. See the [commit history](https://github.com/bradencalme-maker/KingsOfCPSC224/commits/main/) for contributions across the team.
+| Location | Purpose |
+| --- | --- |
+| [src/menu/CasinoFrame.java](src/menu/CasinoFrame.java) | Application entry point. Uses Swing's `CardLayout` to switch between player setup, the lobby, and the four games in one window. |
+| [src/menu](src/menu) | Splash screen, player selection, lobby, and shared navigation components. |
+| [src/games](src/games) | Game panels and logic, organized by game. |
+| [src/player/GameSession.java](src/player/GameSession.java) | Session shared by the lobby and all four game panels. |
+| [lib](lib) | Bundled libraries, including JUnit. |
+
+## Team
+
+Built by the Gonzaga University CPSC 224 project team. See the [commit history](https://github.com/bradencalme-maker/bit-casino-java/commits/main/) for individual contributions.

@@ -66,7 +66,7 @@ public class BJPanel extends JPanel {
         //header on top, QUIT/LOBBY bar on the left, table in the middle, bets on the right
         setLayout(new BorderLayout());
         header = new GameHeaderPanel("BLACKJACK", gameSession);
-        navigation = new GameNavigationPanel(frame);
+        navigation = new GameNavigationPanel(frame, gameSession);
         this.add(header, BorderLayout.NORTH);
         this.add(navigation, BorderLayout.WEST);
         this.add(wrapper, BorderLayout.CENTER);

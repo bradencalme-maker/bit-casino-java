@@ -53,7 +53,7 @@ public class SlotsPanel extends JPanel {
         slotsGame = new SlotsGame(gameSession);
 
         header = new GameHeaderPanel("BIT-SLOTS", gameSession);
-        navigation = new GameNavigationPanel(frame);
+        navigation = new GameNavigationPanel(frame, gameSession);
         gameContent = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {

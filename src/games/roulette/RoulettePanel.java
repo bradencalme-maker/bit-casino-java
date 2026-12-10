@@ -67,7 +67,7 @@ public class RoulettePanel extends JPanel{
 
         //assigns values to objects
         header = new GameHeaderPanel("ROULETTE", gameSession);
-        navigation = new GameNavigationPanel(frame);
+        navigation = new GameNavigationPanel(frame, gameSession);
 
         // divides up roulette screen into 2 sections
         JPanel gamePanel = new JPanel(new GridLayout(1,2,10,0));
